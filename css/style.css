@@ -101,14 +101,21 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
    ========================================================= */
 .stage { position: relative; }
 .stage__bg { position: absolute; inset: 0; pointer-events: none; }
-/* --scene (0..1, js/main.js): from the hero to the conversation */
+/* the spheres never follow the scroll; --scene (0..1, js/main.js) only dims
+   them behind the conversation. lvh: no gap when the phone hides its bars */
 .hero__video {
-  position: sticky; top: 0; height: 100vh; height: 100svh;
+  position: sticky; top: 0; height: 100vh; height: 100lvh;
   mix-blend-mode: screen;   /* black disappears, only the red glow stays */
   opacity: calc(1 - .45 * var(--scene, 0));
   background: url('../assets/video/poster.jpg') center / cover no-repeat;
 }
 .hero__video canvas { width: 100%; height: 100%; display: block; }
+.js .hero__video:not(.is-poster) { background: none; }
+/* the spheres fade into the page color where the stage ends */
+.stage__bg::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28vh;
+  background: linear-gradient(rgb(14 14 14 / 0), var(--bg));
+}
 .hero {
   position: relative; overflow: hidden;
   height: 100vh; height: 100svh; min-height: 640px; max-height: 1100px;
@@ -131,11 +138,10 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .hero__content { position: relative; z-index: 2; padding: 0 var(--pad) clamp(72px, 11vh, 110px); }
 .hero__title {
   font-size: clamp(42px, 5.7vw, 92px); line-height: 1.04; letter-spacing: -.035em;
-  transform: translateY(calc(var(--scene, 0) * -60px));
 }
 .hero__title .line { display: block; }
 /* rotating words (Spell UI Text Marquee, MIT): all in one grid cell, same loop,
-   each shifted by a negative delay. The space below is for ç and g */
+   each waiting for its turn; the first enters with the end of the title. The space below is for ç and g */
 .words {
   --n: 4; --step: 2s;
   display: inline-grid; overflow: hidden; vertical-align: bottom;
@@ -146,7 +152,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .words > span {
   grid-area: 1 / 1; opacity: 0; transform: translateY(100%);
   animation: word-swap calc(var(--n) * var(--step)) cubic-bezier(.6,0,.2,1)
-             calc((var(--i) - var(--n)) * var(--step)) infinite;
+             calc(.45s + var(--i) * var(--step)) infinite;
 }
 .scroll-cue {
   position: absolute; z-index: 2; left: 50%; transform: translateX(-50%);
@@ -286,6 +292,14 @@ li:first-child > .node.is-on { transition-delay: 0s; }
   30%, 100% { opacity: 0; transform: translateY(-100%); }
 }
 .js .reveal, .w > i { opacity: 0; }
+/* opening: js/main.js adds .is-open when the font and the photo are ready, and
+   photo and title start together. The spheres light up once the photo is
+   solid, or they would show through it */
+.js .hero__photo, .js .hero__video canvas { opacity: 0; transition: opacity .5s ease-out; }
+.js .hero__video canvas { transition: opacity 1.2s ease-out .45s; }
+.js .is-open .hero__photo.is-in, .js .is-open .is-in canvas { opacity: 1; }
+.js .hero:not(.is-visible) .hero__title { opacity: 0; }
+.js .hero:not(.is-visible) .words > span { animation: none; }
 .is-visible .reveal { animation: rise .7s var(--ease) var(--d, 0s) both; }
 .is-visible .w > i { animation: blur-in .7s var(--ease) calc(.05s + var(--c) * 24ms) both; }
 .node--now.is-on { animation: halo 1.8s ease-out .55s infinite; }
@@ -332,7 +346,6 @@ li:first-child > .node.is-on { transition-delay: 0s; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal, .w > i { opacity: 1; }
-  .hero__title { transform: none; }
   .words > span:first-child { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {

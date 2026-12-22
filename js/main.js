@@ -1,7 +1,6 @@
 // Luigol — comportamento da página (sem dependências)
 (function () {
   'use strict';
-  document.documentElement.classList.add('js');
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -44,7 +43,7 @@
   // ---------- 1. Animações ao rolar ----------
   // Cada <section data-animate> ganha .is-visible quando entra na tela;
   // o CSS então dispara as animações dos elementos .reveal dela.
-  const sections = document.querySelectorAll('[data-animate]');
+  const sections = document.querySelectorAll('[data-animate]:not(.hero)');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -59,18 +58,33 @@
     sections.forEach((s) => s.classList.add('is-visible'));
   }
 
+  // ---------- 1a. Opening ----------
+  // Photo and title start together, once the font and the photo are
+  // ready. On a slow network the title waits 1.5 s at most, and the photo
+  // fades in when it arrives.
+  const hero = document.querySelector('.hero');
+  const photo = document.querySelector('.hero__photo');
+  const photoReady = photo.decode().catch(() => {}).then(() => photo.classList.add('is-in'));
+  const fontReady = document.fonts ? document.fonts.load('500 1em Poppins').catch(() => {}) : null;
+  Promise.race([
+    Promise.all([photoReady, fontReady]),
+    new Promise((done) => setTimeout(done, 1500)),
+  ]).then(() => requestAnimationFrame(() => {
+    hero.parentElement.classList.add('is-open');
+    hero.classList.add('is-visible');
+  }));
+
   // ---------- 1b. Tied to the scroll ----------
-  // Scrolling back undoes all of it: the spheres' scene (hero -> conversation),
+  // Scrolling back undoes all of it: the dimmed spheres behind the conversation,
   // the delivery rows, the fixed contact button and the timeline.
-  const root = document.documentElement;
+  const spheres = document.querySelector('.hero__video');
   const talk = document.getElementById('conversa');
   const pill = document.querySelector('.pill');
   const rows = document.querySelectorAll('.deliver__row');
   const updateScene = (vh) => {
     const box = talk.getBoundingClientRect();
     const p = Math.max(0, Math.min(1, (vh - box.top) / vh));
-    window.heroScene = p * p * (3 - 2 * p);          // read by js/hero-spheres.js
-    root.style.setProperty('--scene', window.heroScene.toFixed(3));
+    spheres.style.setProperty('--scene', (p * p * (3 - 2 * p)).toFixed(3));
     pill.classList.toggle('is-on', box.bottom < vh * 0.3);
     rows.forEach((row) => row.classList.toggle('is-on', reduceMotion || row.getBoundingClientRect().top < vh * 0.72));
   };

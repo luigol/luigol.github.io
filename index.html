@@ -6,9 +6,13 @@
   <title>Luigol — Engenharia de dados, Fullstack e Automação</title>
   <meta name="description" content="Luigi Caldas (Luigol): resolvo problemas com tecnologia, de dados a software, de automações a IA.">
   <meta name="theme-color" content="#0E0E0E">
+  <meta name="color-scheme" content="dark">
+  <!-- before the first paint, so the hero never shows half ready -->
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="assets/fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/luigol.webp?v=2" as="image" fetchpriority="high">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/style.css?v=19">
 </head>
 <body>
 
@@ -267,7 +271,7 @@
 
 <a class="pill glass" href="#conversa">Conversar</a>
 
-<script src="js/hero-spheres.js?v=4" defer></script>
-<script src="js/main.js?v=9" defer></script>
+<script src="js/main.js?v=10" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="js/hero-spheres.js?v=5" defer></script>
 </body>
 </html>

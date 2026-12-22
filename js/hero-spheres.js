@@ -8,14 +8,15 @@
 // overlap, the fills drop out there, and the overlap ("lens") gets its own
 // tight glow along its edges.
 //
-// Fallbacks: without WebGL2 the canvas stays empty and the poster image set
-// on .hero__video shows through. With prefers-reduced-motion, one still frame.
-(function () {
+// Fallbacks: without WebGL2 the canvas stays empty and .is-poster shows the
+// image set on .hero__video. With prefers-reduced-motion, one still frame.
+(async function () {
   'use strict';
   const canvas = document.querySelector('.hero__video canvas');
   if (!canvas) return;
+  const box = canvas.parentElement;
   const gl = canvas.getContext('webgl2', { antialias: false });
-  if (!gl) return;
+  if (!gl) { box.classList.add('is-poster'); return; }
 
   // ---------- shaders ----------
   const VS = `#version 300 es
@@ -87,15 +88,20 @@
     const s = gl.createShader(type);
     gl.shaderSource(s, src);
     gl.compileShader(s);
-    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+    return s;
   };
   const vs = compile(gl.VERTEX_SHADER, VS), fs = compile(gl.FRAGMENT_SHADER, FS);
-  if (!vs || !fs) return;
   const prog = gl.createProgram();
   gl.attachShader(prog, vs);
   gl.attachShader(prog, fs);
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  // Asking for the result blocks the page until the compiler ends (over 1 s on
+  // some machines), so wait for it in the background: photo and title go first.
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
+  while (parallel && !gl.isContextLost() && !gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) {
+    await new Promise((next) => setTimeout(next, 30));
+  }
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { box.classList.add('is-poster'); return; }
   gl.useProgram(prog);
   // one triangle that covers the whole screen
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -227,12 +233,7 @@
   };
   const offset = KEYS.map(() => ({ x: 0, y: 0 }));
   const S = new Float32Array(9), Ld = new Float32Array(6);
-  let t = 0, last = 0, running = false, onScreen = true;
-
-  // Where the spheres settle behind the conversation section (x, y, radius);
-  // js/main.js sets window.heroScene from 0 (hero) to 1 (conversation).
-  const SETTLE_WIDE = [[1290, 60, 270], [960, 400, 250], [1330, 760, 330]];
-  const SETTLE_NARROW = [[1130, -160, 330], [380, 560, 310], [1080, 1220, 400]];
+  let t = 0, last = 0, running = false, onScreen = true, shown = false;
 
   const draw = () => {
     resize();
@@ -240,10 +241,7 @@
     const cam = camera(canvas.width, canvas.height);
     KEYS.forEach((k, i) => {
       // positions relative to the camera center, y up
-      const e = window.heroScene || 0;
-      const to = (canvas.width < canvas.height ? SETTLE_NARROW : SETTLE_WIDE)[i];
-      const mix = (from, dest) => from + (dest - from) * e;
-      const cx = mix(spline(k.x, s), to[0]) - cam.x, cy = cam.y - mix(spline(k.y, s), to[1]), r = mix(spline(k.r, s), to[2]);
+      const cx = spline(k.x, s) - cam.x, cy = cam.y - spline(k.y, s), r = spline(k.r, s);
       // tilt shifts each sphere by its depth; the touch/mouse push adds on top
       let tx = tilt.x * TILT_SHIFT * DEPTH[i], ty = -tilt.y * TILT_SHIFT * DEPTH[i];
       if (mouse) {
@@ -272,6 +270,7 @@
     gl.uniform3fv(uS, S);
     gl.uniform2fv(uL, Ld);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!shown) { shown = true; box.classList.add('is-in'); }   // the CSS fades it in
   };
 
   const frame = (now) => {
