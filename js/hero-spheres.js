@@ -63,7 +63,7 @@
       float d = length(q[i]);
       vec2 L = u_L[i];
       vec2 perp = vec2(-L.y, L.x);
-      float edge = EDGE[i] * lit[i] * exp(-(1. - d) * 15.);
+      float edge = EDGE[i] * lit[i] * exp(min(d - 1., 0.) * 15.);   // min(): far outside, exp() would overflow
       float cap = CAP[i] * exp(-(1. - dot(q[i], L)) * 2.6);
       vec2 h = q[i] + L * .78;                               // haze band ~20% below the unlit pole
       float haze = HAZE[i] * exp(-pow(dot(h, perp), 2.) / .32 - pow(dot(h, L), 2.) / .0162);
@@ -229,13 +229,21 @@
   const S = new Float32Array(9), Ld = new Float32Array(6);
   let t = 0, last = 0, running = false, onScreen = true;
 
+  // Where the spheres settle behind the conversation section (x, y, radius);
+  // js/main.js sets window.heroScene from 0 (hero) to 1 (conversation).
+  const SETTLE_WIDE = [[1290, 60, 270], [960, 400, 250], [1330, 760, 330]];
+  const SETTLE_NARROW = [[1130, -160, 330], [380, 560, 310], [1080, 1220, 400]];
+
   const draw = () => {
     resize();
     const tau = t % 16, s = tau <= 8 ? tau : 16 - tau;
     const cam = camera(canvas.width, canvas.height);
     KEYS.forEach((k, i) => {
       // positions relative to the camera center, y up
-      const cx = spline(k.x, s) - cam.x, cy = cam.y - spline(k.y, s), r = spline(k.r, s);
+      const e = window.heroScene || 0;
+      const to = (canvas.width < canvas.height ? SETTLE_NARROW : SETTLE_WIDE)[i];
+      const mix = (from, dest) => from + (dest - from) * e;
+      const cx = mix(spline(k.x, s), to[0]) - cam.x, cy = cam.y - mix(spline(k.y, s), to[1]), r = mix(spline(k.r, s), to[2]);
       // tilt shifts each sphere by its depth; the touch/mouse push adds on top
       let tx = tilt.x * TILT_SHIFT * DEPTH[i], ty = -tilt.y * TILT_SHIFT * DEPTH[i];
       if (mouse) {

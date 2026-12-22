@@ -3,28 +3,42 @@
   'use strict';
   document.documentElement.classList.add('js');
 
-  // ---------- 0. Section titles: slide-up words ----------
-  // Based on Spell UI Slide Up Text (MIT) - github.com/xxtomm/spell-ui.
-  // Each word goes into a clipping span and rises from below when the
-  // section becomes visible. Screen readers read a hidden full copy.
-  document.querySelectorAll('.sec-head h2').forEach((h2) => {
-    const text = h2.textContent.trim();
-    const words = document.createElement('span');
-    words.setAttribute('aria-hidden', 'true');
-    text.split(/\s+/).forEach((word, i) => {
-      if (i) words.appendChild(document.createTextNode(' '));
-      const clip = document.createElement('span');
-      clip.className = 'slide-word';
-      const inner = document.createElement('span');
-      inner.style.setProperty('--w', i);
-      inner.textContent = word;
-      clip.appendChild(inner);
-      words.appendChild(clip);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- 0. Titles: letters come out of a blur ----------
+  // Based on Spell UI Blur Reveal (MIT) - github.com/xxtomm/spell-ui.
+  // Words stay whole (.w); --c is the letter's place in the title. Screen
+  // readers get one plain copy.
+  const splitLetters = (el, from) => {
+    let c = from;
+    const words = el.textContent.trim().split(/\s+/).map((word) => {
+      const w = document.createElement('span');
+      w.className = 'w';
+      for (const ch of word) {
+        const letter = document.createElement('i');
+        letter.textContent = ch;
+        letter.style.setProperty('--c', c++);
+        w.append(letter);
+      }
+      return w;
     });
+    const box = document.createElement('span');
+    words.forEach((w, i) => { if (i) box.append(' '); box.append(w); });
+    return { box, next: c };
+  };
+  let heroLetters = 0;
+  document.querySelectorAll('.hero__title .line').forEach((line) => {
+    const { box, next } = splitLetters(line, heroLetters);
+    heroLetters = next;
+    line.replaceChildren(box);
+  });
+  document.querySelectorAll('.sec-head h2, .talk h2').forEach((h2) => {
     const label = document.createElement('span');
     label.className = 'sr-only';
-    label.textContent = text;
-    h2.replaceChildren(label, words);
+    label.textContent = h2.textContent.trim();
+    const { box } = splitLetters(h2, 0);
+    box.setAttribute('aria-hidden', 'true');
+    h2.replaceChildren(label, box);
   });
 
   // ---------- 1. Animações ao rolar ----------
@@ -45,51 +59,66 @@
     sections.forEach((s) => s.classList.add('is-visible'));
   }
 
-  // ---------- 1b. Scroll-driven rails ----------
-  // The red line grows as the user scrolls and each node lights up when the
-  // line reaches it. Scrolling back up undoes it.
-  // - Vertical line (phone): its tip follows a fixed height on screen (ANCHOR).
-  // - Horizontal line (desktop): it fills while the rail crosses from 85% to
-  //   40% of the screen height.
-  // - No line (tablet): each node lights up when it passes ANCHOR.
-  const rails = document.querySelectorAll('.rail--scroll');
-  if (rails.length) {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const clamp = (v) => Math.max(0, Math.min(1, v));
-    const update = () => {
-      const vh = window.innerHeight;
-      const ANCHOR = vh * 0.65;
-      rails.forEach((rail) => {
-        const lr = rail.querySelector('.rail__line').getBoundingClientRect();
-        const nodes = rail.querySelectorAll('.node');
-        const hasLine = lr.width > 0 && lr.height > 0;
-        const vertical = lr.height > lr.width;
-        let p;
-        if (reduce) p = 1;
-        else if (vertical) p = (ANCHOR - lr.top) / lr.height;
-        else p = (vh * 0.85 - rail.getBoundingClientRect().top) / (vh * 0.45);
-        p = clamp(p);
-        rail.style.setProperty('--p', p.toFixed(4));
-        nodes.forEach((node) => {
-          const nr = node.getBoundingClientRect();
-          let on;
-          if (reduce) on = true;
-          else if (hasLine && !vertical) on = p >= (nr.left + nr.width / 2 - lr.left) / lr.width;
-          else on = nr.top + nr.height / 2 <= ANCHOR;
-          node.classList.toggle('is-on', on);
-        });
-      });
-    };
-    let queued = false;
-    const onScroll = () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => { queued = false; update(); });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
-  }
+  // ---------- 1b. Tied to the scroll ----------
+  // Scrolling back undoes all of it: the spheres' scene (hero -> conversation),
+  // the delivery rows, the fixed contact button and the timeline.
+  const root = document.documentElement;
+  const talk = document.getElementById('conversa');
+  const pill = document.querySelector('.pill');
+  const rows = document.querySelectorAll('.deliver__row');
+  const updateScene = (vh) => {
+    const box = talk.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (vh - box.top) / vh));
+    window.heroScene = p * p * (3 - 2 * p);          // read by js/hero-spheres.js
+    root.style.setProperty('--scene', window.heroScene.toFixed(3));
+    pill.classList.toggle('is-on', box.bottom < vh * 0.3);
+    rows.forEach((row) => row.classList.toggle('is-on', reduceMotion || row.getBoundingClientRect().top < vh * 0.72));
+  };
+
+  // Timeline: the line goes from the center of the first node to the center of
+  // the last. When an item is reached, --p jumps to its node and the CSS runs the
+  // line there; the node lights up when it arrives.
+  const rails = [...document.querySelectorAll('.rail--scroll')].map((rail) => ({
+    rail, line: rail.querySelector('.rail__line'), nodes: [...rail.querySelectorAll('.node')],
+  }));
+  // layout position of a node inside its rail (ignores running animations)
+  const nodeCenter = (node, rail) => {
+    let x = node.offsetWidth / 2, y = node.offsetHeight / 2;
+    for (let e = node; e && e !== rail; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+    return { x, y };
+  };
+  const updateRail = ({ rail, line, nodes }, vh) => {
+    const top = rail.getBoundingClientRect().top;
+    const c = nodes.map((n) => nodeCenter(n, rail));
+    const a = c[0], z = c[c.length - 1];
+    const vertical = Math.abs(z.x - a.x) < 2 && z.y > a.y, row = Math.abs(z.y - a.y) < 2;
+    if (!vertical && !row) {                         // tablet: no line, only nodes
+      line.style.cssText = '';
+      nodes.forEach((n, i) => n.classList.toggle('is-on', reduceMotion || top + c[i].y < vh * 0.65));
+      return;
+    }
+    const len = vertical ? z.y - a.y : z.x - a.x;
+    const at = c.map((k) => (vertical ? k.y - a.y : k.x - a.x) / len);
+    line.style.cssText = vertical ? `top:${a.y}px;left:${a.x - 1}px;height:${len}px;bottom:auto`
+      : `left:${a.x}px;width:${len}px;right:auto`;
+    const read = vertical ? (vh * 0.62 - top - a.y) / len : (vh * 0.8 - top) / (vh * 0.4);
+    const reached = reduceMotion ? at.length - 1 : at.filter((k) => read >= k).length - 1;
+    rail.style.setProperty('--p', reached < 0 ? 0 : at[reached].toFixed(4));
+    nodes.forEach((n, i) => n.classList.toggle('is-on', i <= reached));
+  };
+
+  let queued = 0;
+  const update = () => {
+    queued = 0;
+    const vh = window.innerHeight;
+    updateScene(vh);
+    rails.forEach((r) => updateRail(r, vh));
+  };
+  const queue = () => { if (!queued) queued = requestAnimationFrame(update); };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', queue);
+  update();
 
   // ---------- 2. Carrossel de empresas ----------
   // Repete os logos até preencher a faixa e duplica o conjunto
@@ -152,7 +181,33 @@
     });
   });
 
-  // ---------- 5. Footer e-mail ----------
+  // ---------- 5. Conversation ----------
+  // A topic types the end of the sentence and updates the WhatsApp link.
+  const wa = document.getElementById('wa');
+  const slot = document.querySelector('.bubble__topic');
+  const topics = document.querySelectorAll('.topic');
+  const setLink = (topic) => {
+    const text = 'Oi, Luigol! Vim pelo site e quero falar sobre ' + topic + '.';
+    wa.href = 'https://wa.me/' + wa.dataset.whatsapp + '?text=' + encodeURIComponent(text);
+  };
+  let typing = 0;
+  topics.forEach((button) => button.addEventListener('click', () => {
+    const topic = button.dataset.topic;
+    topics.forEach((t) => t.setAttribute('aria-pressed', String(t === button)));
+    setLink(topic);
+    clearInterval(typing);
+    if (reduceMotion) { slot.textContent = topic; return; }
+    let i = 0;
+    slot.textContent = '';
+    slot.classList.add('is-typing');
+    typing = setInterval(() => {
+      slot.textContent = topic.slice(0, ++i);
+      if (i >= topic.length) { clearInterval(typing); slot.classList.remove('is-typing'); }
+    }, 32);
+  }));
+  setLink(slot.textContent);
+
+  // ---------- 6. E-mail ----------
   // Build the address at runtime so it never appears in the HTML source.
   // Without JS, the button keeps its LinkedIn fallback link.
   document.querySelectorAll('[data-email-user]').forEach((el) => {
