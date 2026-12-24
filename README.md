@@ -7,11 +7,16 @@ Site estático: HTML, CSS e JavaScript puros, sem dependências.
 ```
 index.html        ← todos os textos (é aqui que você edita o conteúdo)
 css/style.css     ← cores, fontes, layout, animações e versão mobile
-js/main.js        ← títulos, rolagem, trajetória, carrossel, chips e conversa
-js/hero-spheres.js ← 3 esferas ao vivo (WebGL2), atrás do hero e da conversa
+js/main.js        ← títulos, rolagem, cases, trajetória, carrossel, chips e conversa
+js/hero-spheres.js ← 3 esferas ao vivo (WebGL2), atrás da página toda
+js/case-player.js ← roda as animações dos cases: só na tela, toque pausa, repete
+js/case-chat.js   ← PatricIA: conversa no WhatsApp
+js/case-map.js    ← NexOS: globo com municípios e condados (WebGL2)
+js/case-pitch.js  ← Trocker: vídeo que vira mapa do campo (WebGL2)
 assets/
-  img/            ← foto e logos
-  video/          ← imagem de capa (aparece se o navegador não tiver WebGL2)
+  img/            ← foto, logos e capas dos cases
+  video/          ← imagem de capa (aparece se o navegador não tiver WebGL2) e o vídeo do Trocker
+  data/           ← dados do NexOS (map.json) e do Trocker (play.json)
   fonts/          ← Poppins Regular e Medium (SIL Open Font License)
 ```
 
@@ -27,7 +32,9 @@ Depois abra http://localhost:8000. Abrir o `index.html` direto também funciona.
 
 ## Editar
 
-- **Textos:** estão todos no `index.html`, separados por comentários (HERO + CONVERSATION, O QUE EU ENTREGO, EMPRESAS, TRAJETÓRIA, SKILLS).
+- **Textos:** estão todos no `index.html`, separados por comentários (HERO, CASES, EMPRESAS, CONVERSA, TRAJETÓRIA, SKILLS).
+- **Novo case:** copie um `<li class="card">` e acrescente um `<i></i>` em `cards__dots`.
+- **Conversa da PatricIA:** os itens `wa__msg`; o tempo da animação se ajusta ao texto.
 - **Nova empresa no carrossel:** copie um `<li class="marquee__item">` e troque a imagem. O script repete a lista sozinho.
 - **WhatsApp:** o número fica em `data-whatsapp`, no `index.html`, só com dígitos (país + DDD + número).
 - **Assuntos da conversa:** cada `<button class="topic">` completa a frase com o seu `data-topic`. O começo da frase não muda: é por ele que o agente reconhece quem veio do site.
@@ -35,8 +42,14 @@ Depois abra http://localhost:8000. Abrir o `index.html` direto também funciona.
 - **Nova etapa na Trajetória:** copie um `<li class="rail__item">`; `node--now` é o ponto cheio (em andamento). No desktop cabem 5 colunas (`.rail__grid`).
 - **Cores:** variáveis no topo do `css/style.css` (`--red`, `--bg` etc.).
 - **Velocidade do carrossel:** `PX_POR_SEGUNDO` no `js/main.js`.
-- **Cache:** ao mudar `css/style.css` ou `js/main.js`, aumente o `?v=` no `index.html` (ex.: `?v=2` → `?v=3`) para os visitantes baixarem a versão nova.
+- **Cache:** ao mudar o CSS ou qualquer arquivo de `js/`, aumente o `?v=` no `index.html` (ex.: `?v=2` → `?v=3`) para os visitantes baixarem a versão nova.
 
 ## Publicar
 
 Suba a pasta no GitHub Pages, Netlify ou Vercel. Não há build: é só publicar os arquivos como estão.
+
+## Fontes e licenças
+
+- **Vídeo do Trocker:** [Mixkit, clipe 43499](https://mixkit.co/free-stock-video/goal-play-in-a-semi-professional-soccer-game-43499/) (Mixkit Stock Video Free License).
+- **Mapa do NexOS:** contornos da [Natural Earth](https://www.naturalearthdata.com/) (domínio público); municípios de [kelvins/municipios-brasileiros](https://github.com/kelvins/municipios-brasileiros) (MIT); condados e população do US Census Bureau; população do Brasil do IBGE, tabela 6579.
+- **Ícones do papel de parede do chat:** [Lucide](https://lucide.dev) (ISC).

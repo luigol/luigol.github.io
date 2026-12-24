@@ -63,8 +63,9 @@
   // ready. On a slow network the title waits 1.5 s at most, and the photo
   // fades in when it arrives.
   const hero = document.querySelector('.hero');
-  const photo = document.querySelector('.hero__photo');
-  const photoReady = photo.decode().catch(() => {}).then(() => photo.classList.add('is-in'));
+  const photo = document.querySelector('.hero__photo:not(.hero__cut)');
+  const cut = document.querySelector('.hero__cut');
+  const photoReady = photo.decode().catch(() => {}).then(() => { photo.classList.add('is-in'); cut.classList.add('is-in'); });
   const fontReady = document.fonts ? document.fonts.load('500 1em Poppins').catch(() => {}) : null;
   Promise.race([
     Promise.all([photoReady, fontReady]),
@@ -77,16 +78,19 @@
   // ---------- 1b. Tied to the scroll ----------
   // Scrolling back undoes all of it: the dimmed spheres behind the conversation,
   // the delivery rows, the fixed contact button and the timeline.
-  const spheres = document.querySelector('.hero__video');
+  const scene = document.querySelector('.stage__bg');
   const talk = document.getElementById('conversa');
+  const footer = document.querySelector('.footer');
   const pill = document.querySelector('.pill');
-  const rows = document.querySelectorAll('.deliver__row');
+  const FAINT = 0.14, TALK = 0.55;
+  const smooth = (v) => { const p = Math.max(0, Math.min(1, v)); return p * p * (3 - 2 * p); };
   const updateScene = (vh) => {
     const box = talk.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (vh - box.top) / vh));
-    spheres.style.setProperty('--scene', (p * p * (3 - 2 * p)).toFixed(3));
-    pill.classList.toggle('is-on', box.bottom < vh * 0.3);
-    rows.forEach((row) => row.classList.toggle('is-on', reduceMotion || row.getBoundingClientRect().top < vh * 0.72));
+    const inHero = smooth(hero.getBoundingClientRect().bottom / vh);
+    const inTalk = smooth((Math.min(box.bottom, vh) - Math.max(box.top, 0)) / vh * 1.25);
+    scene.style.setProperty('--scene', Math.max(FAINT + (1 - FAINT) * inHero, FAINT + (TALK - FAINT) * inTalk).toFixed(3));
+    // only after the conversation, and never over the footer
+    pill.classList.toggle('is-on', box.bottom < vh * 0.3 && footer.getBoundingClientRect().top > vh);
   };
 
   // Timeline: the line goes from the center of the first node to the center of
@@ -194,6 +198,31 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(chip); }
     });
   });
+
+  // ---------- Cases carousel: arrows, keys and dots over a native scroller ----------
+  const cards = document.querySelector('.cards');
+  const items = [...cards.children];
+  const marks = document.querySelectorAll('.cards__dots i');
+  const nav = document.querySelector('.cards__nav');
+  const arrows = nav.querySelectorAll('button');
+  const step = () => items[1].offsetLeft - items[0].offsetLeft;
+  const move = (dir) => cards.scrollBy({ left: dir * step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+  const markCard = () => {
+    const end = cards.scrollLeft >= cards.scrollWidth - cards.clientWidth - 4;
+    const at = end ? items.length - 1 : Math.round(cards.scrollLeft / step());
+    marks.forEach((d, i) => d.classList.toggle('is-on', i === at));
+    nav.hidden = cards.scrollWidth <= cards.clientWidth + 4;    // everything fits
+    arrows[0].disabled = cards.scrollLeft < 4;
+    arrows[1].disabled = end;
+  };
+  arrows.forEach((b) => b.addEventListener('click', () => move(+b.dataset.dir)));
+  cards.addEventListener('keydown', (e) => {
+    const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (dir) { e.preventDefault(); move(dir); }
+  });
+  cards.addEventListener('scroll', markCard, { passive: true });
+  window.addEventListener('resize', markCard);
+  markCard();
 
   // ---------- 5. Conversation ----------
   // A topic types the end of the sentence and updates the WhatsApp link.

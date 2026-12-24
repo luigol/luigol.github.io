@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luigol — Engenharia de dados, Fullstack e Automação</title>
   <meta name="description" content="Luigi Caldas (Luigol): resolvo problemas com tecnologia, de dados a software, de automações a IA.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luigol.github.io/">
+  <meta property="og:title" content="Luigol — Dados, software, automações e IA">
+  <meta property="og:description" content="Resolvo problemas com tecnologia, de dados a software, de automações a IA.">
+  <meta property="og:image" content="https://luigol.github.io/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="theme-color" content="#0E0E0E">
   <meta name="color-scheme" content="dark">
   <!-- before the first paint, so the hero never shows half ready -->
@@ -12,7 +19,7 @@
   <link rel="preload" href="assets/fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/luigol.webp?v=2" as="image" fetchpriority="high">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=19">
+  <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
 
@@ -31,6 +38,8 @@
 <div class="stage">
 <div class="stage__bg" aria-hidden="true"><div class="hero__video"><canvas></canvas></div></div>
 <header class="hero" data-animate>
+  <!-- same photo, painted in the page color: hides the spheres behind the body -->
+  <img class="hero__photo hero__cut" src="assets/img/luigol.webp?v=2" alt="" aria-hidden="true" width="973" height="1400">
   <img class="hero__photo" src="assets/img/luigol.webp?v=2" alt="Foto de Luigol" width="973" height="1400">
 
   <nav class="nav" aria-label="Principal">
@@ -51,12 +60,103 @@
     </h1>
   </div>
 
-  <a class="scroll-cue" href="#conversa" aria-label="Rolar para o conteúdo">
+  <a class="scroll-cue" href="#cases" aria-label="Rolar para o conteúdo">
     <span class="scroll-cue__circle glass" aria-hidden="true">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
     </span>
   </a>
 </header>
+
+</div>
+
+<main>
+
+<!-- CASES: one swipeable card per project, name and one short line.
+     To add one: copy a <li class="card">. -->
+<section id="cases" class="section" data-animate>
+  <div class="wrap cards__head">
+    <div class="sec-head"><h2>Cases</h2></div>
+    <div class="cards__nav"><button type="button" class="btn-icon glass" data-dir="-1" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="btn-icon glass" data-dir="1" aria-label="Próximo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <ul class="cards" tabindex="0" aria-label="Cases">
+        <li class="card">
+          <div class="card__art">
+          <div class="wa" aria-label="Conversa simulada: a PatricIA atende um cliente no WhatsApp às 22h47, coleta os dados do seguro e passa ao consultor. Toque para pausar.">
+            <div class="wa__list" aria-hidden="true">
+              <span class="wa__day">Hoje</span>
+              <div class="wa__msg wa__msg--me"><span class="wa__text">Oi, quero fazer o seguro do meu carro</span><span class="wa__time">22:47<svg class="wa__ticks" viewBox="0 0 18 11"><path d="M1 6.2l3.4 3.6L12 1M8 8.3l1.5 1.5L17 1"/></svg></span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
+              <div class="wa__msg wa__msg--bot"><span class="wa__text">Oi! Sou a PatricIA, a IA da PatriBem. Qual é o modelo e o ano?</span><span class="wa__time">22:47</span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
+              <div class="wa__msg wa__msg--me"><span class="wa__text">Onix 2022</span><span class="wa__time">22:48<svg class="wa__ticks" viewBox="0 0 18 11"><path d="M1 6.2l3.4 3.6L12 1M8 8.3l1.5 1.5L17 1"/></svg></span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
+              <div class="wa__msg wa__msg--bot"><span class="wa__text">Anotado! E como você usa o carro?<span class="wa__items"><span>Lazer</span><span>Ida ao trabalho</span><span>Ferramenta de trabalho</span></span></span><span class="wa__time">22:48</span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
+              <div class="wa__msg wa__msg--me"><span class="wa__text">Ida ao trabalho</span><span class="wa__time">22:48<svg class="wa__ticks" viewBox="0 0 18 11"><path d="M1 6.2l3.4 3.6L12 1M8 8.3l1.5 1.5L17 1"/></svg></span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
+              <div class="wa__msg wa__msg--bot"><span class="wa__text">Pronto! Já adiantei tudo para o consultor. Ele fala com você amanhã cedo.</span><span class="wa__time">22:48</span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
+              <div class="wa__msg wa__msg--me"><span class="wa__text">Valeu! 🙌</span><span class="wa__time">22:49<svg class="wa__ticks" viewBox="0 0 18 11"><path d="M1 6.2l3.4 3.6L12 1M8 8.3l1.5 1.5L17 1"/></svg></span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
+              <div class="wa__dots"><i></i><i></i><i></i></div>
+            </div>
+            <div class="wa__head" aria-hidden="true">
+              <span class="wa__btn"><svg class="wa__i " viewBox="0 0 24 24"><path d="M15 4.5L7.5 12l7.5 7.5"/></svg></span>
+              <span class="wa__who"><svg class="wa__face" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#122955"/><g transform="translate(5.7 4.3) scale(.066) translate(-179 -146)" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M314 239H394A43.5 43.5 0 0 1 394 326H314V409M412 357H427A49 49 0 0 1 427 455H361"/></g></svg>PatricIA</span>
+              <span class="wa__btn wa__btn--call"><svg class="wa__i " viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><svg class="wa__i wa__i--s" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></span>
+            </div>
+            <div class="wa__bar" aria-hidden="true">
+              <span class="wa__btn"><svg class="wa__i " viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></span>
+              <span class="wa__field"><span class="wa__typed"></span><svg class="wa__i wa__sticker" viewBox="0 0 24 24"><path d="M21 12.5V8a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h4.5zM21 12.5h-3.5a5 5 0 0 0-5 5V21"/></svg></span>
+              <span class="wa__btn wa__cam"><svg class="wa__i " viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+              <span class="wa__btn wa__send"><svg class="wa__i wa__mic" viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="12.5" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><svg class="wa__i wa__arrow" viewBox="0 0 24 24"><path d="M12 20V4.5M5 11.5l7-7 7 7"/></svg></span>
+            </div>
+            <span class="case-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          </div>
+          </div>
+          <h3>PatricIA</h3>
+          <p>Atendimento com IA no WhatsApp</p>
+        </li>
+        <li class="card">
+          <div class="card__art">
+          <div class="globe" aria-label="Globo animado: os 5.571 municípios do Brasil e os 3.144 condados dos Estados Unidos acendem um a um, com a altura da população. Toque para pausar.">
+            <canvas aria-hidden="true"></canvas>
+            <p class="case-text" aria-hidden="true"><span class="case-text__number"></span><span class="case-text__label"></span></p>
+            <span class="case-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          </div>
+          </div>
+          <h3>NexOS</h3>
+          <p>Dados do Brasil e dos EUA</p>
+        </li>
+        <li class="card">
+          <div class="card__art">
+          <div class="pitch" aria-label="Uma jogada real de futebol society: cada jogador é detectado e seguido no vídeo, com uma elipse no gramado; no chute a imagem congela e cada elipse vira um ponto num mapa do campo visto de cima, com os trajetos e o mapa de calor. Toque para pausar.">
+            <video data-src="assets/video/trocker.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>
+            <p class="case-text" aria-hidden="true"><span class="case-text__number"></span><span class="case-text__label"></span></p>
+            <span class="case-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          </div>
+          </div>
+          <h3>Trocker</h3>
+          <p>Visão computacional no futebol</p>
+        </li>
+  </ul>
+  <div class="cards__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+</section>
+
+<!-- =========================================================
+     EMPRESAS (carrossel)
+     Para adicionar uma empresa: copie um <li class="marquee__item"> e troque a imagem.
+     O script repete a lista sozinho até preencher a faixa.
+     ========================================================= -->
+<section id="empresas" class="section section--marquee" data-animate>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Por onde já passei</h2>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Empresas">
+    <ul class="marquee__track">
+      <li class="marquee__item"><img src="assets/img/alright.png" alt="Alright" style="height:44px"></li>
+      <li class="marquee__item"><img src="assets/img/edge.png" alt="Edge" style="height:52px"></li>
+      <li class="marquee__item"><img src="assets/img/crb.svg" alt="CRB — Clube de Regatas Brasil" style="height:64px"></li>
+      <li class="marquee__item"><img src="assets/img/patribem.png" alt="PatriBem" style="height:40px"></li>
+    </ul>
+  </div>
+</section>
 
 <!-- The topic buttons finish the sentence sent on WhatsApp. Its beginning never
      changes: the agent uses it to know who came from the site.
@@ -74,50 +174,6 @@
         <a class="talk__mail" href="https://www.linkedin.com/in/luigol" data-email-user="luigicaldas07" data-email-domain="gmail.com">ou por e-mail</a>
       </div>
     </div>
-  </div>
-</section>
-</div>
-
-<main>
-
-<!-- =========================================================
-     O QUE EU ENTREGO
-     ========================================================= -->
-<section id="entregas" class="section" data-animate>
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>O que eu entrego</h2>
-    </div>
-
-    <ol class="deliver">
-      <li class="deliver__row"><h3>Arquitetura de dados</h3><p>Dados em um só lugar, confiáveis e prontos para virar decisão.</p></li>
-      <li class="deliver__row"><h3>Rotinas automáticas</h3><p>Dados que se atualizam sozinhos, sem planilha manual.</p></li>
-      <li class="deliver__row"><h3>Desenvolvimento &amp; Design</h3><p>Sistemas completos, do código à interface.</p></li>
-      <li class="deliver__row"><h3>Agentes de IA</h3><p>Conversam, seguem etapas e decidem com os dados da empresa.</p></li>
-      <li class="deliver__row"><h3>Visão Computacional</h3><p>Modelos aplicados a problemas reais, com métricas claras.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- =========================================================
-     EMPRESAS (carrossel)
-     Para adicionar uma empresa: copie um <li class="marquee__item"> e troque a imagem.
-     O script repete a lista sozinho até preencher a faixa.
-     ========================================================= -->
-<section id="empresas" class="section section--marquee" data-animate>
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Empresas que confiam no meu trabalho</h2>
-    </div>
-  </div>
-
-  <div class="marquee" aria-label="Empresas">
-    <ul class="marquee__track">
-      <li class="marquee__item"><img src="assets/img/alright.png" alt="Alright" style="height:44px"></li>
-      <li class="marquee__item"><img src="assets/img/edge.png" alt="Edge" style="height:52px"></li>
-      <li class="marquee__item"><img src="assets/img/crb.svg" alt="CRB — Clube de Regatas Brasil" style="height:64px"></li>
-      <li class="marquee__item"><img src="assets/img/patribem.png" alt="PatriBem" style="height:40px"></li>
-    </ul>
   </div>
 </section>
 
@@ -140,7 +196,7 @@
             <img class="logo-ic" src="assets/img/ic.png" alt="Instituto de Computação — UFAL" style="height:34px">
             <h3>Instituto de Computação</h3>
           </div>
-          <p><strong>5º lugar</strong> na ampla concorrência em Engenharia da Computação, UFAL.</p>
+          <p><strong>Engenharia da Computação</strong> na UFAL. Entrei em 5º lugar na ampla concorrência.</p>
         </li>
         <li class="rail__item reveal" style="--d:.06s">
           <span class="node node--past" aria-hidden="true"></span>
@@ -164,7 +220,7 @@
           <div class="item-head">
             <img src="assets/img/edge.png" alt="Edge Academy" style="height:36px">
           </div>
-          <p><strong>Único calouro</strong> da turma de Engenharia da Computação selecionado no processo do Edge Academy.</p>
+          <p><strong>Selecionado para o Edge Academy,</strong> o único calouro do meu curso.</p>
         </li>
         <li class="rail__item reveal" style="--d:.24s">
           <span class="node node--now" aria-hidden="true"></span>
@@ -172,7 +228,7 @@
           <div class="item-head">
             <img src="assets/img/patribem.png" alt="PatriBem" style="height:28px">
           </div>
-          <p><strong>Criei a Patricia,</strong> agente de IA que atende os clientes da corretora no WhatsApp.</p>
+          <p><strong>Criei a PatricIA,</strong> agente de IA que atende os clientes da corretora no WhatsApp.</p>
         </li>
       </ol>
     </div>
@@ -257,6 +313,7 @@
 <footer class="footer" data-animate>
   <div class="wrap">
     <ul class="footer__links reveal" style="--d:.2s">
+      <li><a href="https://wa.me/5511950618096?text=Oi%2C%20Luigol!%20Vim%20pelo%20site%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z"/></svg>WhatsApp <span aria-hidden="true">↗</span></a></li>
       <li><a href="https://www.linkedin.com/in/luigol" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn <span aria-hidden="true">↗</span></a></li>
       <li><a href="https://github.com/luigol" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub <span aria-hidden="true">↗</span></a></li>
       <li><a href="https://www.youtube.com/@oluigol" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube <span aria-hidden="true">↗</span></a></li>
@@ -271,7 +328,11 @@
 
 <a class="pill glass" href="#conversa">Conversar</a>
 
-<script src="js/main.js?v=10" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="js/main.js?v=11" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="js/case-player.js?v=1" defer></script>
+<script src="js/case-chat.js?v=1" defer></script>
+<script src="js/case-map.js?v=1" defer></script>
+<script src="js/case-pitch.js?v=1" defer></script>
 <script src="js/hero-spheres.js?v=5" defer></script>
 </body>
 </html>
