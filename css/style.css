@@ -196,7 +196,7 @@ main, .footer { position: relative; }
 .card { flex: 0 0 max(280px, min(45vh, (min(100vw, 1440px) - 2 * var(--pad) - 48px) / 3)); min-width: 0; scroll-snap-align: start; }
 .card__art { aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: #1C1C1C; display: flex; flex-direction: column; justify-content: center; }
 .card h3 { margin-top: 20px; font-size: clamp(25px, 2.1vw, 32px); line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
-.card > p { margin-top: 4px; font-size: 17px; line-height: 1.45; color: var(--soft); }
+.card > p { margin-top: 4px; font-size: 17px; line-height: 1.45; color: var(--soft); text-wrap: pretty; }
 .cards__dots { display: none; justify-content: center; gap: 8px; margin-top: 24px; }
 .cards__dots i { width: 8px; height: 8px; border-radius: 4px; background: #4A4A4A; transition: width .3s var(--ease), background .3s; }
 .cards__dots i.is-on { width: 24px; background: var(--text); }
