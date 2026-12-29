@@ -12,7 +12,8 @@ js/hero-spheres.js ← 3 esferas ao vivo (WebGL2), atrás da página toda
 js/case-player.js ← roda as animações dos cases: só na tela, toque pausa, repete
 js/case-chat.js   ← PatricIA: conversa no WhatsApp
 js/case-map.js    ← NexOS: globo com municípios e condados (WebGL2)
-js/case-pitch.js  ← Trocker: vídeo que vira mapa do campo (WebGL2)
+js/case-film.js   ← Trocker: toca o vídeo com o mini mapa
+js/case-pitch.js  ← Trocker, cena anterior (fora de uso)
 assets/
   img/            ← foto, logos e capas dos cases
   video/          ← imagem de capa (aparece se o navegador não tiver WebGL2) e o vídeo do Trocker
@@ -50,6 +51,7 @@ Suba a pasta no GitHub Pages, Netlify ou Vercel. Não há build: é só publicar
 
 ## Fontes e licenças
 
-- **Vídeo do Trocker:** [Mixkit, clipe 43499](https://mixkit.co/free-stock-video/goal-play-in-a-semi-professional-soccer-game-43499/) (Mixkit Stock Video Free License).
+- **Vídeo do Trocker (atual):** trecho de 11 s de Chelsea x PSG, final do Mundial de Clubes de 2025, transmissão da DAZN. Os direitos são da FIFA e da DAZN.
+- **Vídeo do Trocker (cena anterior, fora de uso):** [Mixkit, clipe 43499](https://mixkit.co/free-stock-video/goal-play-in-a-semi-professional-soccer-game-43499/) (Mixkit Stock Video Free License).
 - **Mapa do NexOS:** contornos da [Natural Earth](https://www.naturalearthdata.com/) (domínio público); municípios de [kelvins/municipios-brasileiros](https://github.com/kelvins/municipios-brasileiros) (MIT); condados e população do US Census Bureau; população do Brasil do IBGE, tabela 6579.
 - **Ícones do papel de parede do chat:** [Lucide](https://lucide.dev) (ISC).
