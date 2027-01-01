@@ -5,7 +5,8 @@ Site estático: HTML, CSS e JavaScript puros, sem dependências.
 ## Estrutura
 
 ```
-index.html        ← todos os textos (é aqui que você edita o conteúdo)
+index.html        ← a página, com os textos em inglês (o idioma padrão)
+js/i18n.js        ← textos em português e espanhol, e o seletor de idiomas
 css/style.css     ← cores, fontes, layout, animações e versão mobile
 js/main.js        ← títulos, rolagem, cases, trajetória, carrossel, chips e conversa
 js/hero-spheres.js ← 3 esferas ao vivo (WebGL2), atrás da página toda
@@ -32,13 +33,16 @@ Depois abra http://localhost:8000. Abrir o `index.html` direto também funciona.
 
 ## Editar
 
-- **Textos:** estão todos no `index.html`, separados por comentários (HERO, CASES, EMPRESAS, CONVERSA, TRAJETÓRIA, SKILLS).
+- **Textos:** o inglês fica no `index.html`, separado por comentários (HERO, CASES, EMPRESAS, CONVERSA, TRAJETÓRIA, SKILLS). O português e o espanhol ficam no `js/i18n.js`, com a mesma chave. Ao mudar um texto, mude nos três.
+- **Texto novo:** marque o elemento com `data-i18n="chave"`, ou um atributo com `data-i18n-<atributo>="chave"`, e crie a chave em `pt` e `es`. Sem tradução, aparece o inglês.
+- **Idioma:** vale o `?lang=` do endereço (`?lang=en`, `?lang=pt`, `?lang=es`), depois a última escolha do visitante, depois o idioma do aparelho. Se não for nenhum dos três, inglês.
+- **Novo idioma:** acrescente o código no script do `<head>` e em `TAGS`, o dicionário em `TEXT`, a bandeira (`f-xx`, com as cores em variáveis que o CSS troca por branco no botão) e o botão no `index.html`, e a regra da `.flag` no CSS.
 - **Novo case:** copie um `<li class="card">` e acrescente um `<i></i>` em `cards__dots`.
 - **Conversa da PatricIA:** os itens `wa__msg`; o tempo da animação se ajusta ao texto.
 - **Nova empresa no carrossel:** copie um `<li class="marquee__item">` e troque a imagem. O script repete a lista sozinho.
 - **WhatsApp:** o número fica em `data-whatsapp`, no `index.html`, só com dígitos (país + DDD + número).
-- **Assuntos da conversa:** cada `<button class="topic">` completa a frase com o seu `data-topic`. O começo da frase não muda: é por ele que o agente reconhece quem veio do site.
-- **Novo grupo em "Com o que eu construo":** copie um `<li class="skill">`. O texto que aparece ao tocar num chip fica em `data-desc`.
+- **Assuntos da conversa:** cada `<button class="topic">` completa a frase com o seu `data-topic`. O começo da frase (`talk.start`, um por idioma) não muda: é por ele que o agente reconhece quem veio do site.
+- **Novo grupo em "Com o que eu construo":** copie um `<li class="skill">`. O texto que aparece ao tocar num chip fica em `data-desc`, traduzido por `data-i18n-data-desc`.
 - **Nova etapa na Trajetória:** copie um `<li class="rail__item">`; `node--now` é o ponto cheio (em andamento). No desktop cabem 5 colunas (`.rail__grid`).
 - **Cores:** variáveis no topo do `css/style.css` (`--red`, `--bg` etc.).
 - **Velocidade do carrossel:** `PX_POR_SEGUNDO` no `js/main.js`.

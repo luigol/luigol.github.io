@@ -18,18 +18,22 @@
   const KEY = 0.05;          // per letter typed by the customer
   const HOLD = 3;            // the finished conversation stays on screen
   const FADE = 0.45;
-  let clock = 0.7;
-  const msgs = [...scene.querySelectorAll('.wa__msg')].map((el) => {
-    const mine = el.classList.contains('wa__msg--me');
-    const text = el.querySelector('.wa__text').textContent.trim();
-    const letters = [...text];                      // keeps an emoji whole
-    const start = clock;                            // typing begins
-    const at = start + (mine ? letters.length * KEY + 0.35 : 0.9 + Math.min(text.length * 0.008, 0.6));
-    // time to read before the other side reacts
-    clock = at + (mine ? 0.75 : 0.7 + text.length * 0.017);
-    return { el, mine, letters, start, at, ticks: el.querySelector('.wa__ticks'), top: 0, height: 0 };
-  });
-  const end = clock + HOLD;
+  let msgs, end;
+  const plan = () => {
+    let clock = 0.7;
+    msgs = [...scene.querySelectorAll('.wa__msg')].map((el) => {
+      const mine = el.classList.contains('wa__msg--me');
+      const text = el.querySelector('.wa__text').textContent.trim();
+      const letters = [...text];                      // keeps an emoji whole
+      const start = clock;                            // typing begins
+      const at = start + (mine ? letters.length * KEY + 0.35 : 0.9 + Math.min(text.length * 0.008, 0.6));
+      // time to read before the other side reacts
+      clock = at + (mine ? 0.75 : 0.7 + text.length * 0.017);
+      return { el, mine, letters, start, at, ticks: el.querySelector('.wa__ticks'), top: 0, height: 0 };
+    });
+    end = clock + HOLD;
+  };
+  plan();
 
   // ---------- layout ----------
   let view = 0, gap = 0, dotsHeight = 0;
@@ -84,8 +88,11 @@
     }
   };
 
-  window.playCase(scene, {
-    duration: end, still: end - FADE - 0.1, render,
+  const length = () => ({ duration: end, still: end - FADE - 0.1 });
+  const restart = window.playCase(scene, {
+    ...length(), render,
     measure: () => { measure(); lastText = null; },
   });
+  // another language: other texts, so other times
+  document.addEventListener('i18n:change', () => { plan(); restart(length()); });
 })();

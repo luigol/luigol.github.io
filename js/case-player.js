@@ -2,6 +2,7 @@
 // It runs only while the card is on screen; a tap (or Enter) pauses it. With
 // prefers-reduced-motion it shows one still frame, at the time `still`. A scene that waits
 // for something (a video) may return the time it is really at; `rest` runs when it stops.
+// Returns restart({ duration, still }): back to the beginning, with a new length.
 'use strict';
 window.playCase = function (scene, { duration, still, measure, render, rest = () => {} }) {
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,7 +13,14 @@ window.playCase = function (scene, { duration, still, measure, render, rest = ()
   measure();
   render(t, false);
   new ResizeObserver(() => { measure(); render(t, running); }).observe(scene);
-  if (calm) return;
+  const restart = (next) => {
+    ({ duration, still } = next);
+    scene.duration = duration;
+    t = calm ? still : 0;
+    measure();
+    render(t, running);
+  };
+  if (calm) return restart;
 
   const frame = (now) => {
     if (!running) return;
@@ -39,4 +47,5 @@ window.playCase = function (scene, { duration, still, measure, render, rest = ()
   scene.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; update(); }, { threshold: 0.6 }).observe(scene);
   document.addEventListener('visibilitychange', update);
+  return restart;
 };

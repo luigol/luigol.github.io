@@ -25,20 +25,23 @@
     words.forEach((w, i) => { if (i) box.append(' '); box.append(w); });
     return { box, next: c };
   };
-  let heroLetters = 0;
-  document.querySelectorAll('.hero__title .line').forEach((line) => {
-    const { box, next } = splitLetters(line, heroLetters);
-    heroLetters = next;
-    line.replaceChildren(box);
-  });
-  document.querySelectorAll('.sec-head h2, .talk h2').forEach((h2) => {
-    const label = document.createElement('span');
-    label.className = 'sr-only';
-    label.textContent = h2.textContent.trim();
-    const { box } = splitLetters(h2, 0);
-    box.setAttribute('aria-hidden', 'true');
-    h2.replaceChildren(label, box);
-  });
+  const splitTitles = () => {
+    let heroLetters = 0;
+    document.querySelectorAll('.hero__title .line').forEach((line) => {
+      const { box, next } = splitLetters(line, heroLetters);
+      heroLetters = next;
+      line.replaceChildren(box);
+    });
+    document.querySelectorAll('.sec-head h2, .talk h2').forEach((h2) => {
+      const label = document.createElement('span');
+      label.className = 'sr-only';
+      label.textContent = h2.textContent.trim();
+      const { box } = splitLetters(h2, 0);
+      box.setAttribute('aria-hidden', 'true');
+      h2.replaceChildren(label, box);
+    });
+  };
+  splitTitles();
 
   // ---------- 1. Animações ao rolar ----------
   // Cada <section data-animate> ganha .is-visible quando entra na tela;
@@ -227,17 +230,19 @@
   // ---------- 5. Conversation ----------
   // A topic types the end of the sentence and updates the WhatsApp link.
   const wa = document.getElementById('wa');
+  const footerWa = document.querySelector('.footer [data-topic]');
+  const start = document.querySelector('.bubble__start');
   const slot = document.querySelector('.bubble__topic');
   const topics = document.querySelectorAll('.topic');
-  const setLink = (topic) => {
-    const text = 'Oi, Luigol! Vim pelo site e quero falar sobre ' + topic + '.';
-    wa.href = 'https://wa.me/' + wa.dataset.whatsapp + '?text=' + encodeURIComponent(text);
+  const setLink = (link, topic) => {
+    const text = start.textContent + ' ' + topic + '.';
+    link.href = 'https://wa.me/' + wa.dataset.whatsapp + '?text=' + encodeURIComponent(text);
   };
   let typing = 0;
   topics.forEach((button) => button.addEventListener('click', () => {
     const topic = button.dataset.topic;
     topics.forEach((t) => t.setAttribute('aria-pressed', String(t === button)));
-    setLink(topic);
+    setLink(wa, topic);
     clearInterval(typing);
     if (reduceMotion) { slot.textContent = topic; return; }
     let i = 0;
@@ -248,7 +253,14 @@
       if (i >= topic.length) { clearInterval(typing); slot.classList.remove('is-typing'); }
     }, 32);
   }));
-  setLink(slot.textContent);
+  const fillConversation = () => {
+    clearInterval(typing);
+    slot.classList.remove('is-typing');
+    slot.textContent = document.querySelector('.topic[aria-pressed=true]').dataset.topic;
+    setLink(wa, slot.textContent);
+    setLink(footerWa, footerWa.dataset.topic);
+  };
+  fillConversation();
 
   // ---------- 6. E-mail ----------
   // Build the address at runtime so it never appears in the HTML source.
@@ -257,5 +269,14 @@
     const email = el.dataset.emailUser + '@' + el.dataset.emailDomain;
     if (el.tagName === 'A') el.href = 'mailto:' + email;
     else el.textContent = email;
+  });
+
+  // ---------- 7. Another language (js/i18n.js) ----------
+  // The texts are already replaced; this redoes what was built from them.
+  document.addEventListener('i18n:change', () => {
+    splitTitles();
+    fillConversation();
+    if (active) active.closest('.skill__body').querySelector('.skill__desc span').textContent = active.dataset.desc;
+    queue();
   });
 })();

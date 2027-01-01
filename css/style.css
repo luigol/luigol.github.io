@@ -131,6 +131,36 @@ main, .footer { position: relative; }
 }
 .nav__brand { font-size: 26px; text-decoration: none; letter-spacing: .01em; }
 .nav__actions { display: flex; align-items: center; gap: 12px; }
+/* languages: the flag of the current one, and a menu with all of them */
+.lang { position: relative; display: none; }
+.js .lang { display: block; }
+.lang button { cursor: pointer; }
+.flag { display: block; flex-shrink: 0; width: 25px; height: auto; border-radius: 3px; }
+.lang__btn { padding: 0; }
+/* the same flags in white, like the other icons */
+.lang__btn .flag {
+  display: none;
+  --br-green: currentColor; --br-yellow: transparent; --br-blue: currentColor; --br-white: transparent;
+  --us-red: rgb(255 255 255 / .85); --us-white: transparent; --us-blue: currentColor;
+  --es-red: currentColor; --es-yellow: rgb(255 255 255 / .3); --es-gold: transparent; --es-silver: currentColor; --es-blue: transparent;
+}
+.lang__btn [data-flag=en] { width: 27px; }
+/* on a plain screen, one pixel per stripe */
+@media (resolution: 1dppx) { .lang__btn [data-flag=en] { width: 24.7px; margin-top: 1px; } }
+:root:lang(pt) .lang__btn [data-flag=pt], :root:lang(en) .lang__btn [data-flag=en], :root:lang(es) .lang__btn [data-flag=es] { display: block; }
+.lang__menu {
+  position: absolute; top: calc(100% + 12px); right: 0; min-width: 168px; padding: 6px; border-radius: 22px;
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+}
+.lang__btn[aria-expanded=true] + .lang__menu { opacity: 1; visibility: visible; transform: none; }
+/* it opens over the photo: more blur, and the panel itself does not react to the pointer */
+.lang__menu.glass, .lang__menu.glass:hover { background-color: rgb(40 10 10 / .6); -webkit-backdrop-filter: blur(14px) saturate(1.7); backdrop-filter: blur(14px) saturate(1.7); }
+.lang__menu.glass:active { transform: none; }
+.lang__menu button {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 14px; border: 0; border-radius: 16px;
+  background: none; color: var(--text); font: inherit; font-size: 16px; text-align: left; transition: background-color .2s;
+}
+.lang__menu button:hover, .lang__menu button[aria-pressed=true] { background: rgb(255 255 255 / .12); }
 .hero__content { position: relative; z-index: 2; padding: 0 var(--pad) clamp(72px, 11vh, 110px); }
 .hero__title {
   font-size: clamp(42px, 5.7vw, 92px); line-height: 1.04; letter-spacing: -.035em;
@@ -416,6 +446,8 @@ li:first-child > .node.is-on { transition-delay: 0s; }
   .hero__photo { right: 50%; transform: translateX(50%); height: 74%; bottom: 40px; }
   .hero__content { padding-bottom: 32px; }
   .hero__title { font-size: clamp(38px, 11.6vw, 64px); }
+  /* "automatización" must end before the scroll button */
+  :root:lang(es) .hero__title { font-size: clamp(30px, 9.6vw, 53px); }
   .scroll-cue { left: auto; right: var(--pad); transform: none; bottom: 24px; }
   .scroll-cue__circle { width: 44px; height: 44px; }
   .talk { padding: 64px 0; }
@@ -436,6 +468,12 @@ li:first-child > .node.is-on { transition-delay: 0s; }
   .marquee__item img { transform: scale(.8); }
   .skill { grid-template-columns: 1fr; gap: 18px; }
   .pill { bottom: 16px; }
+}
+
+/* four buttons beside the name on the smallest phones */
+@media (max-width: 374px) {
+  .nav__actions { gap: 8px; }
+  .nav .btn-icon { width: 42px; height: 42px; }
 }
 
 /* reduced motion: everything in its final state */

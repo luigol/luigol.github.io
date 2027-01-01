@@ -147,16 +147,17 @@
     const PINK = { low: [0.56, 0.06, 0.38], top: [1, 0.68, 0.92], flash: [0.7, 0.6, 0.75] };
     const spread = (v) => v * v * (3 - 2 * v) * 0.6 + v * 0.4;
     const SPAN = 0.09;
-    const LABELS = [[2.1, 6.7, 'municípios do Brasil'], [8.6, 12.9, 'condados dos Estados Unidos'], [13.1, 18, 'Brasil + Estados Unidos']];
+    const LABELS = [[2.1, 6.7, 'brazil'], [8.6, 12.9, 'usa'], [13.1, 18, 'both']];   // data-* of the scene, already translated
 
     // ---------- one frame ----------
     let shownNumber = null, shownLabel = null;
     const caption = (t, a, b) => {
       const total = t < 7.6 ? a : t < 12.9 ? b : Math.round(b + a * smooth(span(t, 13.1, 14.7)));
-      const text = total.toLocaleString('pt-BR');
+      const text = total.toLocaleString(document.documentElement.lang, { useGrouping: 'always' });
       if (text !== shownNumber) number.textContent = shownNumber = text;
       const now = LABELS.find(([from, to]) => t >= from && t < to);
-      if (now && now[2] !== shownLabel) label.textContent = shownLabel = now[2];
+      const name = now && scene.dataset[now[2]];
+      if (now && name !== shownLabel) label.textContent = shownLabel = name;
       const fade = (from, to) => clamp((t - from) / 0.35) * clamp((to - t) / 0.35);
       label.style.opacity = now ? fade(now[0], now[1]) : 0;
       // the number stays from the United States to the total

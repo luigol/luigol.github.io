@@ -1,25 +1,38 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luigol — Engenharia de dados, Fullstack e Automação</title>
-  <meta name="description" content="Luigi Caldas (Luigol): resolvo problemas com tecnologia, de dados a software, de automações a IA.">
+  <title data-i18n="meta.title">Luigol — Data Engineering, Full-stack and Automation</title>
+  <meta name="description" content="Luigi Caldas (Luigol): I solve problems with technology, from data to software, from automation to AI." data-i18n-content="meta.description">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://luigol.github.io/">
-  <meta property="og:title" content="Luigol — Dados, software, automações e IA">
-  <meta property="og:description" content="Resolvo problemas com tecnologia, de dados a software, de automações a IA.">
-  <meta property="og:image" content="https://luigol.github.io/assets/img/og.jpg">
+  <meta property="og:title" content="Luigol — Data, software, automation and AI">
+  <meta property="og:description" content="I solve problems with technology, from data to software, from automation to AI.">
+  <meta property="og:image" content="https://luigol.github.io/assets/img/og-en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="theme-color" content="#0E0E0E">
   <meta name="color-scheme" content="dark">
   <!-- before the first paint, so the hero never shows half ready -->
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    // ?lang= wins, then the last choice, then the languages of the device, then English;
+    // js/i18n.js translates
+    (function (root, tags, lang) {
+      root.classList.add('js');
+      try { lang = localStorage.getItem('lang'); } catch (e) {}
+      root.lang = tags[new URLSearchParams(location.search).get('lang')] || tags[lang]
+        || (navigator.languages || []).map((l) => tags[l.slice(0, 2).toLowerCase()]).find(Boolean) || 'en';
+    })(document.documentElement, { en: 'en', pt: 'pt-BR', es: 'es' });
+  </script>
+  <link rel="alternate" hreflang="en" href="https://luigol.github.io/?lang=en">
+  <link rel="alternate" hreflang="pt" href="https://luigol.github.io/?lang=pt">
+  <link rel="alternate" hreflang="es" href="https://luigol.github.io/?lang=es">
+  <link rel="alternate" hreflang="x-default" href="https://luigol.github.io/">
   <link rel="preload" href="assets/fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/luigol.webp?v=2" as="image" fetchpriority="high">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=23">
+  <link rel="stylesheet" href="css/style.css?v=24">
 </head>
 <body>
 
@@ -28,6 +41,11 @@
   <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
   <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
   <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+  <!-- flags: drawn because Windows has no flag emoji, with the official geometry. Each color is
+       a CSS variable with the real color as fallback; the button repaints them in white. -->
+  <symbol id="f-pt" viewBox="0 0 24 16.8"><path fill="var(--br-yellow,#FEDD00)" d="M0 0h24v16.8H0z"/><path fill="var(--br-green,#009739)" fill-rule="evenodd" d="M0 0h24v16.8H0zM2.04,8.4 12,2.04 21.96,8.4 12,14.76z"/><path fill="var(--br-white,#FFF)" d="M7.8 8.4a4.2 4.2 0 1 1 8.4 0a4.2 4.2 0 1 1 -8.4 0z"/><path fill="var(--br-blue,#012169)" fill-rule="evenodd" d="M7.8 8.4a4.2 4.2 0 1 1 8.4 0a4.2 4.2 0 1 1 -8.4 0zM8.16 6.7A10.2 10.2 0 0 1 16.16 8.99A4.2 4.2 0 0 1 16.01 9.65A9.6 9.6 0 0 0 7.93 7.35A4.2 4.2 0 0 1 8.16 6.7zM8.57,7.3 8.65,7.54 8.9,7.54 8.7,7.69 8.77,7.92 8.57,7.78 8.37,7.92 8.45,7.69 8.25,7.54 8.49,7.54zM8.94,9.07 9.02,9.31 9.27,9.31 9.07,9.45 9.14,9.69 8.94,9.54 8.74,9.69 8.82,9.45 8.62,9.31 8.87,9.31zM8.43,9.5 8.49,9.7 8.7,9.7 8.53,9.82 8.6,10.02 8.43,9.9 8.26,10.02 8.33,9.82 8.16,9.7 8.36,9.7zM9.35,8.99 9.39,9.1 9.51,9.1 9.41,9.17 9.45,9.29 9.35,9.22 9.26,9.29 9.3,9.17 9.2,9.1 9.32,9.1zM9.82,9.54 9.88,9.74 10.09,9.74 9.92,9.86 9.98,10.06 9.82,9.94 9.65,10.06 9.71,9.86 9.55,9.74 9.75,9.74zM9.69,10.02 9.74,10.18 9.91,10.18 9.77,10.27 9.83,10.43 9.69,10.33 9.56,10.43 9.61,10.27 9.47,10.18 9.64,10.18zM13.3,6.76 13.38,6.99 13.63,6.99 13.43,7.14 13.5,7.37 13.3,7.23 13.1,7.37 13.18,7.14 12.98,6.99 13.23,6.99zM14.94,9.53 15.02,9.77 15.27,9.77 15.07,9.91 15.14,10.15 14.94,10 14.74,10.15 14.82,9.91 14.62,9.77 14.87,9.77zM15.53,9.69 15.58,9.84 15.74,9.84 15.61,9.94 15.66,10.1 15.53,10 15.39,10.1 15.44,9.94 15.31,9.84 15.47,9.84zM15.11,9.96 15.18,10.16 15.39,10.16 15.22,10.28 15.28,10.48 15.11,10.35 14.95,10.48 15.01,10.28 14.84,10.16 15.05,10.16zM14.1,10.84 14.17,11.04 14.37,11.04 14.21,11.16 14.27,11.36 14.1,11.23 13.94,11.36 14,11.16 13.83,11.04 14.04,11.04zM14.1,11.32 14.15,11.48 14.31,11.48 14.18,11.58 14.23,11.73 14.1,11.64 13.96,11.73 14.01,11.58 13.88,11.48 14.05,11.48zM14.52,10.57 14.57,10.72 14.74,10.72 14.6,10.82 14.65,10.98 14.52,10.88 14.39,10.98 14.44,10.82 14.3,10.72 14.47,10.72zM14.86,10.3 14.92,10.49 15.13,10.49 14.96,10.62 15.02,10.81 14.86,10.69 14.69,10.81 14.75,10.62 14.59,10.49 14.79,10.49zM14.09,10.49 14.14,10.64 14.3,10.64 14.17,10.74 14.22,10.9 14.09,10.8 13.95,10.9 14,10.74 13.87,10.64 14.03,10.64zM10.4,8.29 10.46,8.48 10.67,8.48 10.5,8.61 10.57,8.8 10.4,8.68 10.23,8.8 10.3,8.61 10.13,8.48 10.34,8.48zM13.14,7.96 13.19,8.12 13.36,8.12 13.23,8.22 13.28,8.37 13.14,8.28 13.01,8.37 13.06,8.22 12.93,8.12 13.09,8.12zM12,9.94 12.08,10.18 12.33,10.18 12.12,10.33 12.2,10.56 12,10.42 11.8,10.56 11.88,10.33 11.67,10.18 11.92,10.18zM12.49,9.17 12.55,9.36 12.76,9.36 12.59,9.49 12.65,9.68 12.49,9.56 12.32,9.68 12.38,9.49 12.21,9.36 12.42,9.36zM12,8.79 12.06,8.99 12.27,8.99 12.1,9.11 12.17,9.3 12,9.18 11.83,9.3 11.9,9.11 11.73,8.99 11.94,8.99zM11.58,9.22 11.63,9.38 11.79,9.38 11.66,9.48 11.71,9.64 11.58,9.54 11.44,9.64 11.49,9.48 11.36,9.38 11.53,9.38zM11.79,9.58 11.83,9.69 11.94,9.69 11.85,9.76 11.88,9.87 11.79,9.81 11.69,9.87 11.73,9.76 11.63,9.69 11.75,9.69zM13.26,10.94 13.32,11.14 13.53,11.14 13.36,11.26 13.42,11.46 13.26,11.34 13.09,11.46 13.15,11.26 12.99,11.14 13.19,11.14zM13.62,10.63 13.67,10.79 13.83,10.79 13.7,10.88 13.75,11.04 13.62,10.94 13.48,11.04 13.53,10.88 13.4,10.79 13.57,10.79zM12.93,10.53 12.98,10.68 13.14,10.68 13.01,10.78 13.06,10.94 12.93,10.84 12.79,10.94 12.84,10.78 12.71,10.68 12.87,10.68zM10.31,10.29 10.39,10.52 10.64,10.52 10.44,10.67 10.52,10.91 10.31,10.76 10.11,10.91 10.19,10.67 9.99,10.52 10.24,10.52zM12,11.57 12.03,11.65 12.11,11.65 12.04,11.7 12.07,11.78 12,11.73 11.93,11.78 11.96,11.7 11.89,11.65 11.97,11.65z"/></symbol>
+  <symbol id="f-en" viewBox="0 0 24.7 13"><path fill="var(--us-white,#FFF)" d="M0 0h24.7v13H0z"/><path fill="var(--us-red,#B31942)" d="M9.88 0H24.7v1H9.88zM9.88 2H24.7v1H9.88zM9.88 4H24.7v1H9.88zM9.88 6H24.7v1H9.88zM0 8H24.7v1H0zM0 10H24.7v1H0zM0 12H24.7v1H0z"/><path fill="var(--us-blue,#0A3161)" fill-rule="evenodd" d="M0 0h9.88v7H0zM.82,.3 .91,.58 1.2,.58 .97,.75 1.06,1.02 .82,.85 .59,1.02 .68,.75 .44,.58 .73,.58zM2.47,.3 2.56,.58 2.85,.58 2.62,.75 2.71,1.02 2.47,.85 2.23,1.02 2.32,.75 2.09,.58 2.38,.58zM4.12,.3 4.21,.58 4.5,.58 4.26,.75 4.35,1.02 4.12,.85 3.88,1.02 3.97,.75 3.74,.58 4.03,.58zM5.76,.3 5.85,.58 6.14,.58 5.91,.75 6,1.02 5.76,.85 5.53,1.02 5.62,.75 5.38,.58 5.67,.58zM7.41,.3 7.5,.58 7.79,.58 7.56,.75 7.65,1.02 7.41,.85 7.17,1.02 7.26,.75 7.03,.58 7.32,.58zM9.06,.3 9.15,.58 9.44,.58 9.2,.75 9.29,1.02 9.06,.85 8.82,1.02 8.91,.75 8.68,.58 8.97,.58zM1.65,1 1.74,1.28 2.03,1.28 1.79,1.45 1.88,1.72 1.65,1.55 1.41,1.72 1.5,1.45 1.27,1.28 1.56,1.28zM3.29,1 3.38,1.28 3.67,1.28 3.44,1.45 3.53,1.72 3.29,1.55 3.06,1.72 3.15,1.45 2.91,1.28 3.2,1.28zM4.94,1 5.03,1.28 5.32,1.28 5.09,1.45 5.18,1.72 4.94,1.55 4.7,1.72 4.79,1.45 4.56,1.28 4.85,1.28zM6.59,1 6.68,1.28 6.97,1.28 6.73,1.45 6.82,1.72 6.59,1.55 6.35,1.72 6.44,1.45 6.21,1.28 6.5,1.28zM8.23,1 8.32,1.28 8.61,1.28 8.38,1.45 8.47,1.72 8.23,1.55 8,1.72 8.09,1.45 7.85,1.28 8.14,1.28zM.82,1.7 .91,1.98 1.2,1.98 .97,2.15 1.06,2.42 .82,2.25 .59,2.42 .68,2.15 .44,1.98 .73,1.98zM2.47,1.7 2.56,1.98 2.85,1.98 2.62,2.15 2.71,2.42 2.47,2.25 2.23,2.42 2.32,2.15 2.09,1.98 2.38,1.98zM4.12,1.7 4.21,1.98 4.5,1.98 4.26,2.15 4.35,2.42 4.12,2.25 3.88,2.42 3.97,2.15 3.74,1.98 4.03,1.98zM5.76,1.7 5.85,1.98 6.14,1.98 5.91,2.15 6,2.42 5.76,2.25 5.53,2.42 5.62,2.15 5.38,1.98 5.67,1.98zM7.41,1.7 7.5,1.98 7.79,1.98 7.56,2.15 7.65,2.42 7.41,2.25 7.17,2.42 7.26,2.15 7.03,1.98 7.32,1.98zM9.06,1.7 9.15,1.98 9.44,1.98 9.2,2.15 9.29,2.42 9.06,2.25 8.82,2.42 8.91,2.15 8.68,1.98 8.97,1.98zM1.65,2.4 1.74,2.68 2.03,2.68 1.79,2.85 1.88,3.12 1.65,2.95 1.41,3.12 1.5,2.85 1.27,2.68 1.56,2.68zM3.29,2.4 3.38,2.68 3.67,2.68 3.44,2.85 3.53,3.12 3.29,2.95 3.06,3.12 3.15,2.85 2.91,2.68 3.2,2.68zM4.94,2.4 5.03,2.68 5.32,2.68 5.09,2.85 5.18,3.12 4.94,2.95 4.7,3.12 4.79,2.85 4.56,2.68 4.85,2.68zM6.59,2.4 6.68,2.68 6.97,2.68 6.73,2.85 6.82,3.12 6.59,2.95 6.35,3.12 6.44,2.85 6.21,2.68 6.5,2.68zM8.23,2.4 8.32,2.68 8.61,2.68 8.38,2.85 8.47,3.12 8.23,2.95 8,3.12 8.09,2.85 7.85,2.68 8.14,2.68zM.82,3.1 .91,3.38 1.2,3.38 .97,3.55 1.06,3.82 .82,3.65 .59,3.82 .68,3.55 .44,3.38 .73,3.38zM2.47,3.1 2.56,3.38 2.85,3.38 2.62,3.55 2.71,3.82 2.47,3.65 2.23,3.82 2.32,3.55 2.09,3.38 2.38,3.38zM4.12,3.1 4.21,3.38 4.5,3.38 4.26,3.55 4.35,3.82 4.12,3.65 3.88,3.82 3.97,3.55 3.74,3.38 4.03,3.38zM5.76,3.1 5.85,3.38 6.14,3.38 5.91,3.55 6,3.82 5.76,3.65 5.53,3.82 5.62,3.55 5.38,3.38 5.67,3.38zM7.41,3.1 7.5,3.38 7.79,3.38 7.56,3.55 7.65,3.82 7.41,3.65 7.17,3.82 7.26,3.55 7.03,3.38 7.32,3.38zM9.06,3.1 9.15,3.38 9.44,3.38 9.2,3.55 9.29,3.82 9.06,3.65 8.82,3.82 8.91,3.55 8.68,3.38 8.97,3.38zM1.65,3.8 1.74,4.08 2.03,4.08 1.79,4.25 1.88,4.52 1.65,4.35 1.41,4.52 1.5,4.25 1.27,4.08 1.56,4.08zM3.29,3.8 3.38,4.08 3.67,4.08 3.44,4.25 3.53,4.52 3.29,4.35 3.06,4.52 3.15,4.25 2.91,4.08 3.2,4.08zM4.94,3.8 5.03,4.08 5.32,4.08 5.09,4.25 5.18,4.52 4.94,4.35 4.7,4.52 4.79,4.25 4.56,4.08 4.85,4.08zM6.59,3.8 6.68,4.08 6.97,4.08 6.73,4.25 6.82,4.52 6.59,4.35 6.35,4.52 6.44,4.25 6.21,4.08 6.5,4.08zM8.23,3.8 8.32,4.08 8.61,4.08 8.38,4.25 8.47,4.52 8.23,4.35 8,4.52 8.09,4.25 7.85,4.08 8.14,4.08zM.82,4.5 .91,4.78 1.2,4.78 .97,4.95 1.06,5.22 .82,5.05 .59,5.22 .68,4.95 .44,4.78 .73,4.78zM2.47,4.5 2.56,4.78 2.85,4.78 2.62,4.95 2.71,5.22 2.47,5.05 2.23,5.22 2.32,4.95 2.09,4.78 2.38,4.78zM4.12,4.5 4.21,4.78 4.5,4.78 4.26,4.95 4.35,5.22 4.12,5.05 3.88,5.22 3.97,4.95 3.74,4.78 4.03,4.78zM5.76,4.5 5.85,4.78 6.14,4.78 5.91,4.95 6,5.22 5.76,5.05 5.53,5.22 5.62,4.95 5.38,4.78 5.67,4.78zM7.41,4.5 7.5,4.78 7.79,4.78 7.56,4.95 7.65,5.22 7.41,5.05 7.17,5.22 7.26,4.95 7.03,4.78 7.32,4.78zM9.06,4.5 9.15,4.78 9.44,4.78 9.2,4.95 9.29,5.22 9.06,5.05 8.82,5.22 8.91,4.95 8.68,4.78 8.97,4.78zM1.65,5.2 1.74,5.48 2.03,5.48 1.79,5.65 1.88,5.92 1.65,5.75 1.41,5.92 1.5,5.65 1.27,5.48 1.56,5.48zM3.29,5.2 3.38,5.48 3.67,5.48 3.44,5.65 3.53,5.92 3.29,5.75 3.06,5.92 3.15,5.65 2.91,5.48 3.2,5.48zM4.94,5.2 5.03,5.48 5.32,5.48 5.09,5.65 5.18,5.92 4.94,5.75 4.7,5.92 4.79,5.65 4.56,5.48 4.85,5.48zM6.59,5.2 6.68,5.48 6.97,5.48 6.73,5.65 6.82,5.92 6.59,5.75 6.35,5.92 6.44,5.65 6.21,5.48 6.5,5.48zM8.23,5.2 8.32,5.48 8.61,5.48 8.38,5.65 8.47,5.92 8.23,5.75 8,5.92 8.09,5.65 7.85,5.48 8.14,5.48zM.82,5.9 .91,6.18 1.2,6.18 .97,6.35 1.06,6.62 .82,6.45 .59,6.62 .68,6.35 .44,6.18 .73,6.18zM2.47,5.9 2.56,6.18 2.85,6.18 2.62,6.35 2.71,6.62 2.47,6.45 2.23,6.62 2.32,6.35 2.09,6.18 2.38,6.18zM4.12,5.9 4.21,6.18 4.5,6.18 4.26,6.35 4.35,6.62 4.12,6.45 3.88,6.62 3.97,6.35 3.74,6.18 4.03,6.18zM5.76,5.9 5.85,6.18 6.14,6.18 5.91,6.35 6,6.62 5.76,6.45 5.53,6.62 5.62,6.35 5.38,6.18 5.67,6.18zM7.41,5.9 7.5,6.18 7.79,6.18 7.56,6.35 7.65,6.62 7.41,6.45 7.17,6.62 7.26,6.35 7.03,6.18 7.32,6.18zM9.06,5.9 9.15,6.18 9.44,6.18 9.2,6.35 9.29,6.62 9.06,6.45 8.82,6.62 8.91,6.35 8.68,6.18 8.97,6.18z"/></symbol>
+  <symbol id="f-es" viewBox="0 0 24 16"><path fill="var(--es-yellow,#F1BF00)" d="M0 4h24v8H0z"/><path fill="var(--es-red,#AA151B)" d="M0 0h24v4H0zM0 12h24v4H0z"/><g transform="translate(8 8.500) scale(0.1725)"><path fill="var(--es-silver,#F4F4F4)" d="M-15.2 -8h3.4v17h-3.4z"/><path fill="var(--es-red,#AA151B)" d="M-16.5 -4.500l6 2v2.400l-6-2zM-16.5 2l6 2v2.400l-6-2z"/><path fill="var(--es-gold,#C8951A)" d="M-16.3 -10.500h5.600V-8h-5.600zM-16.3 9h5.600v2.500h-5.600z"/><path fill="var(--es-red,#AA151B)" d="M-16.1 -11.500q-1-3.500 2.600-4 3.600.5 2.600 4z"/><path fill="var(--es-silver,#F4F4F4)" d="M11.8 -8h3.4v17h-3.4z"/><path fill="var(--es-red,#AA151B)" d="M10.5 -4.500l6 2v2.400l-6-2zM10.5 2l6 2v2.400l-6-2z"/><path fill="var(--es-gold,#C8951A)" d="M10.7 -10.500h5.600V-8h-5.600zM10.7 9h5.600v2.500h-5.600z"/><path fill="var(--es-red,#AA151B)" d="M10.9 -11.500q-1-3.500 2.600-4 3.600.5 2.600 4z"/><path fill="var(--es-red,#AA151B)" d="M-7-10.500C-11-16-6-19 0-18.500 6-19 11-16 7-10.500z"/><path fill="var(--es-gold,#C8951A)" d="M-7.500-11.200h15V-8.800h-15zM-.9-21.500H.9v10H-.9zM-6.600-16.500l1.500-.9 2.200 6.400h-1.800zM6.600-16.500l-1.500-.9-2.200 6.400h1.800z"/><path fill="var(--es-silver,#F4F4F4)" d="M0-8h8.500v9H0zM-3.500 13.500L0 9.500l3.500 4L0 15z"/><path fill="var(--es-red,#AA151B)" fill-rule="evenodd" d="M-8.500-8H0v9h-8.500zM-6.800-5.800v5.300h5.100v-5.300h-1.200v1h-.8v-1h-1.100v1h-.8v-1z"/><path fill="var(--es-gold,#C8951A)" d="M-8.500 1H0v8.500L-3.500 13.500Q-8.500 11.500-8.500 7z"/><path fill="var(--es-red,#AA151B)" d="M-7.400 1h1.500v10.400q-1.500-1.400-1.500-3.400zM-4.500 1H-3v11.500l-.5 1-1-.6zM-1.600 1H0v8.500l-1.600 1.700z"/><path fill="var(--es-red,#AA151B)" fill-rule="evenodd" d="M0 1h8.500v6q0 4.500-5 6.500L0 9.500zM1.700 2.700v5.800l2.200 2.300Q6.800 9 6.800 7V2.700zM3 4h2.500v3.200H3z"/><path fill="var(--es-red,#AA151B)" d="M3-6h3.600l-.8 2 1 1.500L6-.5H3.200l.5-2.300z"/><path fill="var(--es-red,#AA151B)" d="M0-2.600a3.200 3.800 0 1 1 0 7.600 3.200 3.800 0 0 1 0-7.600z"/><path fill="var(--es-blue,#1E3F8F)" d="M0-1.600a2.300 2.800 0 1 1 0 5.600 2.300 2.800 0 0 1 0-5.600z"/></g></symbol>
 </svg>
 
 <!-- =========================================================
@@ -40,14 +58,23 @@
 <header class="hero" data-animate>
   <!-- same photo, painted in the page color: hides the spheres behind the body -->
   <img class="hero__photo hero__cut" src="assets/img/luigol.webp?v=2" alt="" aria-hidden="true" width="973" height="1400">
-  <img class="hero__photo" src="assets/img/luigol.webp?v=2" alt="Foto de Luigol" width="973" height="1400">
+  <img class="hero__photo" src="assets/img/luigol.webp?v=2" alt="Photo of Luigol" data-i18n-alt="hero.photo" width="973" height="1400">
 
-  <nav class="nav" aria-label="Principal">
+  <nav class="nav" aria-label="Main" data-i18n-aria-label="nav.label">
     <a class="nav__brand" href="#">Luigol<span class="accent">.</span></a>
     <div class="nav__actions">
       <a class="btn-icon glass" href="https://www.linkedin.com/in/luigol" aria-label="LinkedIn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
       <a class="btn-icon glass" href="https://github.com/luigol" aria-label="GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
       <a class="btn-icon glass" href="https://www.youtube.com/@oluigol" aria-label="YouTube" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a>
+      <!-- languages: js/i18n.js; the CSS shows the flag of the current one -->
+      <div class="lang">
+        <button type="button" class="btn-icon glass lang__btn" aria-label="Language" data-i18n-aria-label="nav.language" aria-expanded="false" aria-controls="languages"><svg class="flag" data-flag="pt" viewBox="0 0 24 16.8" aria-hidden="true"><use href="#f-pt"/></svg><svg class="flag" data-flag="en" viewBox="0 0 24.7 13" aria-hidden="true"><use href="#f-en"/></svg><svg class="flag" data-flag="es" viewBox="0 0 24 16" aria-hidden="true"><use href="#f-es"/></svg></button>
+        <ul class="lang__menu glass" id="languages">
+          <li><button type="button" data-lang="pt" lang="pt-BR"><svg class="flag" data-flag="pt" viewBox="0 0 24 16.8" aria-hidden="true"><use href="#f-pt"/></svg>Português</button></li>
+          <li><button type="button" data-lang="en" lang="en"><svg class="flag" data-flag="en" viewBox="0 0 24.7 13" aria-hidden="true"><use href="#f-en"/></svg>English</button></li>
+          <li><button type="button" data-lang="es" lang="es"><svg class="flag" data-flag="es" viewBox="0 0 24 16" aria-hidden="true"><use href="#f-es"/></svg>Español</button></li>
+        </ul>
+      </div>
     </div>
   </nav>
 
@@ -55,12 +82,12 @@
     <!-- Rotating words: based on Spell UI Text Marquee (MIT) - github.com/xxtomm/spell-ui.
          To change the words, edit the spans and keep --i in order; 4 words fit the keyframes. -->
     <h1 class="hero__title">
-      <span class="sr-only">Resolvo problemas com dados, software, automações e IA</span>
-      <span aria-hidden="true"><span class="line" data-split>Resolvo</span><span class="line" data-split>problemas com</span><span class="words"><span style="--i:0">dados</span><span style="--i:1">software</span><span style="--i:2">automações</span><span style="--i:3">IA</span></span></span>
+      <span class="sr-only" data-i18n="hero.title">I solve problems with data, software, automation and AI</span>
+      <span aria-hidden="true"><span class="line" data-split data-i18n="hero.line1">I solve</span><span class="line" data-split data-i18n="hero.line2">problems with</span><span class="words"><span style="--i:0" data-i18n="hero.word1">data</span><span style="--i:1">software</span><span style="--i:2" data-i18n="hero.word3">automation</span><span style="--i:3" data-i18n="hero.word4">AI</span></span></span>
     </h1>
   </div>
 
-  <a class="scroll-cue" href="#cases" aria-label="Rolar para o conteúdo">
+  <a class="scroll-cue" href="#cases" aria-label="Scroll to the content" data-i18n-aria-label="hero.scroll">
     <span class="scroll-cue__circle glass" aria-hidden="true">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
     </span>
@@ -75,22 +102,22 @@
      To add one: copy a <li class="card">. -->
 <section id="cases" class="section" data-animate>
   <div class="wrap cards__head">
-    <div class="sec-head"><h2>Cases</h2></div>
-    <div class="cards__nav"><button type="button" class="btn-icon glass" data-dir="-1" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="btn-icon glass" data-dir="1" aria-label="Próximo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="sec-head"><h2 data-i18n="cases.title">Cases</h2></div>
+    <div class="cards__nav"><button type="button" class="btn-icon glass" data-dir="-1" aria-label="Previous" data-i18n-aria-label="cases.previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="btn-icon glass" data-dir="1" aria-label="Next" data-i18n-aria-label="cases.next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
-  <ul class="cards" tabindex="0" aria-label="Cases">
+  <ul class="cards" tabindex="0" aria-label="Cases" data-i18n-aria-label="cases.title">
         <li class="card">
           <div class="card__art">
-          <div class="wa" aria-label="Conversa simulada: a PatricIA atende um cliente no WhatsApp às 22h47, coleta os dados do seguro e passa ao consultor. Toque para pausar.">
+          <div class="wa" aria-label="Simulated chat: PatricIA helps a customer on WhatsApp at 10:47 pm, collects the insurance details and hands them to the consultant. Tap to pause." data-i18n-aria-label="patricia.scene">
             <div class="wa__list" aria-hidden="true">
-              <span class="wa__day">Hoje</span>
-              <div class="wa__msg wa__msg--me"><span class="wa__text">Oi, quero fazer o seguro do meu carro</span><span class="wa__time">22:47<svg class="wa__ticks" viewBox="0 0 18 11"><path d="M1 6.2l3.4 3.6L12 1M8 8.3l1.5 1.5L17 1"/></svg></span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
-              <div class="wa__msg wa__msg--bot"><span class="wa__text">Oi! Sou a PatricIA, a IA da PatriBem. Qual é o modelo e o ano?</span><span class="wa__time">22:47</span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
+              <span class="wa__day" data-i18n="chat.day">Today</span>
+              <div class="wa__msg wa__msg--me"><span class="wa__text" data-i18n="chat.1">Hi, I want to get insurance for my car</span><span class="wa__time">22:47<svg class="wa__ticks" viewBox="0 0 18 11"><path d="M1 6.2l3.4 3.6L12 1M8 8.3l1.5 1.5L17 1"/></svg></span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
+              <div class="wa__msg wa__msg--bot"><span class="wa__text" data-i18n="chat.2">Hi! I’m PatricIA, PatriBem’s AI. What’s the model and year?</span><span class="wa__time">22:47</span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
               <div class="wa__msg wa__msg--me"><span class="wa__text">Onix 2022</span><span class="wa__time">22:48<svg class="wa__ticks" viewBox="0 0 18 11"><path d="M1 6.2l3.4 3.6L12 1M8 8.3l1.5 1.5L17 1"/></svg></span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
-              <div class="wa__msg wa__msg--bot"><span class="wa__text">Anotado! E como você usa o carro?<span class="wa__items"><span>Lazer</span><span>Ida ao trabalho</span><span>Ferramenta de trabalho</span></span></span><span class="wa__time">22:48</span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
-              <div class="wa__msg wa__msg--me"><span class="wa__text">Ida ao trabalho</span><span class="wa__time">22:48<svg class="wa__ticks" viewBox="0 0 18 11"><path d="M1 6.2l3.4 3.6L12 1M8 8.3l1.5 1.5L17 1"/></svg></span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
-              <div class="wa__msg wa__msg--bot"><span class="wa__text">Pronto! Já adiantei tudo para o consultor. Ele fala com você amanhã cedo.</span><span class="wa__time">22:48</span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
-              <div class="wa__msg wa__msg--me"><span class="wa__text">Valeu! 🙌</span><span class="wa__time">22:49<svg class="wa__ticks" viewBox="0 0 18 11"><path d="M1 6.2l3.4 3.6L12 1M8 8.3l1.5 1.5L17 1"/></svg></span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
+              <div class="wa__msg wa__msg--bot"><span class="wa__text"><span data-i18n="chat.4">Got it! And how do you use the car?</span><span class="wa__items"><span data-i18n="chat.4a">Leisure</span><span data-i18n="chat.4b">Commuting</span><span data-i18n="chat.4c">For work</span></span></span><span class="wa__time">22:48</span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
+              <div class="wa__msg wa__msg--me"><span class="wa__text" data-i18n="chat.4b">Commuting</span><span class="wa__time">22:48<svg class="wa__ticks" viewBox="0 0 18 11"><path d="M1 6.2l3.4 3.6L12 1M8 8.3l1.5 1.5L17 1"/></svg></span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
+              <div class="wa__msg wa__msg--bot"><span class="wa__text" data-i18n="chat.6">All set! I’ve passed everything on to the consultant, who will talk to you early tomorrow.</span><span class="wa__time">22:48</span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
+              <div class="wa__msg wa__msg--me"><span class="wa__text" data-i18n="chat.7">Thanks! 🙌</span><span class="wa__time">22:49<svg class="wa__ticks" viewBox="0 0 18 11"><path d="M1 6.2l3.4 3.6L12 1M8 8.3l1.5 1.5L17 1"/></svg></span><svg class="wa__tail" viewBox="-12 -20 18 20.3"><path d="M-10-20H0v5C0-8 2-3 5.7 0 1 .3-3.5-1.2-6.8-3.8L-10-8z"/></svg></div>
               <div class="wa__dots"><i></i><i></i><i></i></div>
             </div>
             <div class="wa__head" aria-hidden="true">
@@ -108,28 +135,28 @@
           </div>
           </div>
           <h3>PatricIA</h3>
-          <p>Criei a assistente de IA que atende no WhatsApp da PatriBem Seguros, de dia e de noite. Ela coleta os dados da cotação e passa tudo pronto ao consultor. O follow-up de quem não responde também é automático. <strong>Foram mais de 500 conversas em 15 dias.</strong></p>
+          <p data-i18n="patricia.text">I created the AI assistant that answers PatriBem Seguros’ WhatsApp, day and night. It collects the details for the quote and hands everything over to the consultant, ready to go. Following up with people who don’t reply is automatic too. <strong>It handled more than 500 conversations in 15 days.</strong></p>
         </li>
         <li class="card">
           <div class="card__art">
-          <div class="globe" aria-label="Globo animado: os 5.571 municípios do Brasil e os 3.144 condados dos Estados Unidos acendem um a um, com a altura da população. Toque para pausar.">
+          <div class="globe" data-brazil="municipalities in Brazil" data-i18n-data-brazil="nexos.brazil" data-usa="counties in the United States" data-i18n-data-usa="nexos.usa" data-both="Brazil + United States" data-i18n-data-both="nexos.both" aria-label="Animated globe: the 5,571 municipalities of Brazil and the 3,144 counties of the United States light up one by one, as tall as their population. Tap to pause." data-i18n-aria-label="nexos.scene">
             <canvas aria-hidden="true"></canvas>
             <p class="case-text" aria-hidden="true"><span class="case-text__number"></span><span class="case-text__label"></span></p>
             <span class="case-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
           </div>
           </div>
           <h3>NexOS</h3>
-          <p>Plataforma de geomarketing que mapeia o mercado de cada cidade. Como Engenheiro de Dados, construí a arquitetura que a alimenta com <strong>mais de 400 indicadores sociais e econômicos</strong> do Brasil e dos Estados Unidos.</p>
+          <p data-i18n="nexos.text">A geomarketing platform that maps the market of each city. As a Data Engineer, I built the architecture that feeds it with <strong>more than 400 social and economic indicators</strong> from Brazil and the United States.</p>
         </li>
         <li class="card">
           <div class="card__art">
-          <div class="film" aria-label="Um gol visto pelo Trocker: em cima, a transmissão com uma elipse em cada jogador, a velocidade do camisa 10 e a linha por onde ele correu; embaixo, um mini mapa com todos os jogadores e a bola em tempo real. Toque para pausar.">
+          <div class="film" aria-label="A goal seen by Trocker: at the top, the broadcast with an ellipse under each player, the speed of the number 10 and the line he ran along; at the bottom, a mini map with every player and the ball in real time. Tap to pause." data-i18n-aria-label="trocker.scene">
             <video data-src="assets/video/trocker-match.mp4" poster="assets/video/trocker-match.jpg" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
             <span class="case-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
           </div>
           </div>
           <h3>Trocker</h3>
-          <p>Criei na EJEFE para analisar atletas da base do CRB. <strong>A partir de um único vídeo</strong>, o software segue cada jogador e calcula velocidade, distância percorrida e mapa de calor.</p>
+          <p data-i18n="trocker.text">I created it at EJEFE to analyze players from CRB’s youth academy. <strong>From a single video</strong>, the software follows each player and calculates speed, distance covered and a heat map.</p>
         </li>
   </ul>
   <div class="cards__dots" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -143,11 +170,11 @@
 <section id="empresas" class="section section--marquee" data-animate>
   <div class="wrap">
     <div class="sec-head">
-      <h2>Por onde já passei</h2>
+      <h2 data-i18n="companies.title">Where I’ve been</h2>
     </div>
   </div>
 
-  <div class="marquee" aria-label="Empresas">
+  <div class="marquee" aria-label="Companies" data-i18n-aria-label="companies.label">
     <ul class="marquee__track">
       <li class="marquee__item"><img src="assets/img/alright.png" alt="Alright" style="height:44px"></li>
       <li class="marquee__item"><img src="assets/img/edge.png" alt="Edge" style="height:52px"></li>
@@ -157,20 +184,20 @@
   </div>
 </section>
 
-<!-- The topic buttons finish the sentence sent on WhatsApp. Its beginning never
-     changes: the agent uses it to know who came from the site.
+<!-- The topic buttons finish the sentence sent on WhatsApp. Its beginning (talk.start)
+     never changes, in any language: the agent uses it to know who came from the site.
      data-whatsapp: digits only, with country and area code. -->
 <section id="conversa" class="talk" data-animate>
   <div class="wrap talk__grid">
     <div>
-      <h2>Vamos construir algo juntos?</h2>
-      <div class="topics reveal" role="group" aria-label="Assunto"><button type="button" class="topic glass" data-topic="um agente de IA" aria-pressed="false">Agente de IA</button><button type="button" class="topic glass" data-topic="um site" aria-pressed="true">Site</button><button type="button" class="topic glass" data-topic="um sistema" aria-pressed="false">Sistema</button><button type="button" class="topic glass" data-topic="visão computacional" aria-pressed="false">Visão computacional</button><button type="button" class="topic glass" data-topic="automação" aria-pressed="false">Automação</button><button type="button" class="topic glass" data-topic="ciência de dados" aria-pressed="false">Ciência de dados</button></div>
+      <h2 data-i18n="talk.title">Shall we build something together?</h2>
+      <div class="topics reveal" role="group" aria-label="Topic" data-i18n-aria-label="talk.topics"><button type="button" class="topic glass" data-topic="an AI agent" data-i18n-data-topic="topic.agent.end" aria-pressed="false" data-i18n="topic.agent">AI agent</button><button type="button" class="topic glass" data-topic="a website" data-i18n-data-topic="topic.site.end" aria-pressed="true" data-i18n="topic.site">Website</button><button type="button" class="topic glass" data-topic="a system" data-i18n-data-topic="topic.system.end" aria-pressed="false" data-i18n="topic.system">System</button><button type="button" class="topic glass" data-topic="computer vision" data-i18n-data-topic="topic.vision.end" aria-pressed="false" data-i18n="topic.vision">Computer vision</button><button type="button" class="topic glass" data-topic="automation" data-i18n-data-topic="topic.automation.end" aria-pressed="false" data-i18n="topic.automation">Automation</button><button type="button" class="topic glass" data-topic="data science" data-i18n-data-topic="topic.data.end" aria-pressed="false" data-i18n="topic.data">Data science</button></div>
     </div>
     <div class="talk__chat reveal" style="--d:.12s">
-      <p class="bubble" aria-live="polite">Oi, Luigol! Vim pelo site e quero falar sobre <span class="bubble__topic">um site</span>.</p>
+      <p class="bubble" aria-live="polite"><span class="bubble__start" data-i18n="talk.start">Hi, Luigol! I came from your website and want to talk about</span> <span class="bubble__topic">a website</span>.</p>
       <div class="talk__actions">
-        <a class="cta glass" id="wa" data-whatsapp="5511950618096" href="https://wa.me/5511950618096" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z"/></svg>Abrir no WhatsApp</a>
-        <a class="talk__mail" href="https://www.linkedin.com/in/luigol" data-email-user="luigicaldas07" data-email-domain="gmail.com">ou por e-mail</a>
+        <a class="cta glass" id="wa" data-whatsapp="5511950618096" href="https://wa.me/5511950618096" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z"/></svg><span data-i18n="talk.open">Open in WhatsApp</span></a>
+        <a class="talk__mail" href="https://www.linkedin.com/in/luigol" data-email-user="luigicaldas07" data-email-domain="gmail.com" data-i18n="talk.email">or by email</a>
       </div>
     </div>
   </div>
@@ -182,7 +209,7 @@
 <section id="trajetoria" class="section" data-animate>
   <div class="wrap">
     <div class="sec-head">
-      <h2>Trajetória</h2>
+      <h2 data-i18n="journey.title">Journey</h2>
     </div>
 
     <div class="rail rail--scroll">
@@ -190,44 +217,44 @@
       <ol class="rail__grid rail__grid--5">
         <li class="rail__item reveal" style="--d:0s">
           <span class="node node--past" aria-hidden="true"></span>
-          <span class="date">fev 2025</span>
+          <span class="date" data-i18n="journey.1.date">Feb 2025</span>
           <div class="item-head">
-            <img class="logo-ic" src="assets/img/ic.png" alt="Instituto de Computação — UFAL" style="height:34px">
-            <h3>Instituto de Computação</h3>
+            <img class="logo-ic" src="assets/img/ic.png" alt="Institute of Computing — UFAL" data-i18n-alt="journey.1.logo" style="height:34px">
+            <h3 data-i18n="journey.1.name">Institute of Computing</h3>
           </div>
-          <p><strong>Engenharia da Computação</strong> na UFAL. Entrei em 5º lugar na ampla concorrência.</p>
+          <p data-i18n="journey.1.text"><strong>Computer Engineering</strong> at UFAL. I ranked 5th in general admission.</p>
         </li>
         <li class="rail__item reveal" style="--d:.06s">
           <span class="node node--past" aria-hidden="true"></span>
-          <span class="date">abr 2025</span>
+          <span class="date" data-i18n="journey.2.date">Apr 2025</span>
           <div class="item-head">
             <h3>EJEFE</h3>
           </div>
-          <p><strong>Coordenador de Tecnologia.</strong> Criei o Trocker: visão computacional para o desempenho de atletas de base do CRB.</p>
+          <p data-i18n="journey.2.text"><strong>Technology Coordinator.</strong> I created Trocker: computer vision for the performance of CRB’s youth academy players.</p>
         </li>
         <li class="rail__item reveal" style="--d:.12s">
           <span class="node node--now" aria-hidden="true"></span>
-          <span class="date">set 2025 — hoje</span>
+          <span class="date" data-i18n="journey.3.date">Sep 2025 — present</span>
           <div class="item-head">
             <img src="assets/img/alright.png" alt="Alright" style="height:30px">
           </div>
-          <p><strong>Engenheiro de Dados</strong> na NexOS, que mapeia o mercado nos 5.571 municípios do Brasil.</p>
+          <p data-i18n="journey.3.text"><strong>Data Engineer</strong> on NexOS, which maps the market in all 5,571 municipalities in Brazil.</p>
         </li>
         <li class="rail__item reveal" style="--d:.18s">
           <span class="node node--past" aria-hidden="true"></span>
-          <span class="date">jan 2026 — abr 2026</span>
+          <span class="date" data-i18n="journey.4.date">Jan 2026 — Apr 2026</span>
           <div class="item-head">
             <img src="assets/img/edge.png" alt="Edge Academy" style="height:36px">
           </div>
-          <p><strong>Único calouro do meu curso selecionado</strong> no processo seletivo do Edge Academy voltado para talentos do Instituto de Computação.</p>
+          <p data-i18n="journey.4.text"><strong>The only first-year student in my program selected</strong> in the Edge Academy selection process for talents of the Institute of Computing.</p>
         </li>
         <li class="rail__item reveal" style="--d:.24s">
           <span class="node node--now" aria-hidden="true"></span>
-          <span class="date">nov 2026 — hoje</span>
+          <span class="date" data-i18n="journey.5.date">Nov 2026 — present</span>
           <div class="item-head">
             <img src="assets/img/patribem.png" alt="PatriBem" style="height:28px">
           </div>
-          <p><strong>Criei a PatricIA,</strong> agente de IA que atende os clientes da corretora no WhatsApp.</p>
+          <p data-i18n="journey.5.text"><strong>I created PatricIA,</strong> the AI agent that serves the insurance broker’s customers on WhatsApp.</p>
         </li>
       </ol>
     </div>
@@ -242,33 +269,33 @@
 <section id="habilidades" class="section" data-animate>
   <div class="wrap">
     <div class="sec-head">
-      <h2>Com o que eu construo</h2>
+      <h2 data-i18n="skills.title">What I build with</h2>
     </div>
 
     <ul class="skills">
       <li class="skill reveal" style="--d:0.00s">
-        <h3>Dados</h3>
+        <h3 data-i18n="skills.data">Data</h3>
         <div class="skill__body">
           <ul class="tags">
-            <li class="glass" data-desc="Linguagem para dados, automação e backend">Python</li>
-            <li class="glass" data-desc="Structured Query Language: consultas a bancos de dados relacionais">SQL</li>
-            <li class="glass" data-desc="Data warehouse do Google para consultas SQL em grande escala">BigQuery</li>
+            <li class="glass" data-desc="Language for data, automation and backend" data-i18n-data-desc="skill.python.desc">Python</li>
+            <li class="glass" data-desc="Structured Query Language: queries to relational databases" data-i18n-data-desc="skill.sql.desc">SQL</li>
+            <li class="glass" data-desc="Google’s data warehouse for large-scale SQL queries" data-i18n-data-desc="skill.bigquery.desc">BigQuery</li>
             <li class="glass" data-desc="Google Cloud Platform">GCP</li>
-            <li class="glass" data-desc="Containers que rodam sob demanda no GCP">Cloud Run</li>
-            <li class="glass" data-desc="Extract, Transform, Load: extrair, transformar e carregar dados">ETL</li>
+            <li class="glass" data-desc="Containers that run on demand on GCP" data-i18n-data-desc="skill.cloudrun.desc">Cloud Run</li>
+            <li class="glass" data-desc="Extract, Transform, Load: moving data from its source to where it is used" data-i18n-data-desc="skill.etl.desc">ETL</li>
           </ul>
           <p class="skill__desc" aria-live="polite"></p>
         </div>
       </li>
       <li class="skill reveal" style="--d:0.06s">
-        <h3>IA</h3>
+        <h3 data-i18n="skills.ai">AI</h3>
         <div class="skill__body">
           <ul class="tags">
-            <li class="glass" data-desc="Assistentes que conversam, seguem etapas e tomam decisões">Agentes conversacionais</li>
-            <li class="glass" data-desc="Modelos de linguagem da Anthropic">Claude</li>
-            <li class="glass" data-desc="Retrieval-Augmented Generation: respostas baseadas nos documentos da empresa">RAG</li>
-            <li class="glass" data-desc="Open Source Computer Vision: biblioteca de visão computacional">OpenCV</li>
-            <li class="glass" data-desc="You Only Look Once: detecção de objetos em tempo real">YOLO</li>
+            <li class="glass" data-desc="Assistants that talk, follow steps and make decisions" data-i18n-data-desc="skill.agents.desc" data-i18n="skill.agents">Conversational agents</li>
+            <li class="glass" data-desc="Language models by Anthropic" data-i18n-data-desc="skill.claude.desc">Claude</li>
+            <li class="glass" data-desc="Retrieval-Augmented Generation: answers based on the company’s documents" data-i18n-data-desc="skill.rag.desc">RAG</li>
+            <li class="glass" data-desc="Open Source Computer Vision: a computer vision library" data-i18n-data-desc="skill.opencv.desc">OpenCV</li>
+            <li class="glass" data-desc="You Only Look Once: real-time object detection" data-i18n-data-desc="skill.yolo.desc">YOLO</li>
           </ul>
           <p class="skill__desc" aria-live="polite"></p>
         </div>
@@ -277,23 +304,23 @@
         <h3>Software</h3>
         <div class="skill__body">
           <ul class="tags">
-            <li class="glass" data-desc="Linguagem que dá interatividade às páginas web">JavaScript</li>
-            <li class="glass" data-desc="Biblioteca para criar interfaces em componentes">React</li>
-            <li class="glass" data-desc="Framework Python para criar APIs">FastAPI</li>
-            <li class="glass" data-desc="Framework Python leve para web e APIs">Flask</li>
-            <li class="glass" data-desc="Interfaces HTTP para sistemas trocarem dados">APIs REST</li>
+            <li class="glass" data-desc="Language that makes web pages interactive" data-i18n-data-desc="skill.javascript.desc">JavaScript</li>
+            <li class="glass" data-desc="Library for building interfaces from components" data-i18n-data-desc="skill.react.desc">React</li>
+            <li class="glass" data-desc="Python framework for building APIs" data-i18n-data-desc="skill.fastapi.desc">FastAPI</li>
+            <li class="glass" data-desc="Lightweight Python framework for web and APIs" data-i18n-data-desc="skill.flask.desc">Flask</li>
+            <li class="glass" data-desc="HTTP interfaces for systems to exchange data" data-i18n-data-desc="skill.rest.desc" data-i18n="skill.rest">REST APIs</li>
           </ul>
           <p class="skill__desc" aria-live="polite"></p>
         </div>
       </li>
       <li class="skill reveal" style="--d:0.18s">
-        <h3>Fundamentos</h3>
+        <h3 data-i18n="skills.basics">Fundamentals</h3>
         <div class="skill__body">
           <ul class="tags">
-            <li class="glass" data-desc="Linguagem de baixo nível, base de sistemas operacionais">C</li>
-            <li class="glass" data-desc="Linguagem funcional pura e fortemente tipada">Haskell</li>
-            <li class="glass" data-desc="Listas, pilhas, filas, árvores e grafos">Estruturas de dados</li>
-            <li class="glass" data-desc="Raciocínio formal por trás dos algoritmos">Lógica</li>
+            <li class="glass" data-desc="Low-level language, the base of operating systems" data-i18n-data-desc="skill.c.desc">C</li>
+            <li class="glass" data-desc="Purely functional, strongly typed language" data-i18n-data-desc="skill.haskell.desc">Haskell</li>
+            <li class="glass" data-desc="Lists, stacks, queues, trees and graphs" data-i18n-data-desc="skill.structures.desc" data-i18n="skill.structures">Data structures</li>
+            <li class="glass" data-desc="The formal reasoning behind algorithms" data-i18n-data-desc="skill.logic.desc" data-i18n="skill.logic">Logic</li>
           </ul>
           <p class="skill__desc" aria-live="polite"></p>
         </div>
@@ -312,7 +339,7 @@
 <footer class="footer" data-animate>
   <div class="wrap">
     <ul class="footer__links reveal" style="--d:.2s">
-      <li><a href="https://wa.me/5511950618096?text=Oi%2C%20Luigol!%20Vim%20pelo%20site%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z"/></svg>WhatsApp <span aria-hidden="true">↗</span></a></li>
+      <li><a data-topic="a project" data-i18n-data-topic="footer.topic" href="https://wa.me/5511950618096?text=Hi%2C%20Luigol!%20I%20came%20from%20your%20website%20and%20want%20to%20talk%20about%20a%20project." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z"/></svg>WhatsApp <span aria-hidden="true">↗</span></a></li>
       <li><a href="https://www.linkedin.com/in/luigol" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn <span aria-hidden="true">↗</span></a></li>
       <li><a href="https://github.com/luigol" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub <span aria-hidden="true">↗</span></a></li>
       <li><a href="https://www.youtube.com/@oluigol" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube <span aria-hidden="true">↗</span></a></li>
@@ -320,17 +347,18 @@
 
     <div class="footer__bottom">
       <span>© 2026 Luigol<span class="accent">.</span></span>
-      <a href="#">Voltar ao topo <span aria-hidden="true">↑</span></a>
+      <a href="#"><span data-i18n="footer.top">Back to top</span> <span aria-hidden="true">↑</span></a>
     </div>
   </div>
 </footer>
 
-<a class="pill glass" href="#conversa">Conversar</a>
+<a class="pill glass" href="#conversa" data-i18n="pill">Let’s talk</a>
 
-<script src="js/main.js?v=11" defer onerror="document.documentElement.classList.remove('js')"></script>
-<script src="js/case-player.js?v=1" defer></script>
-<script src="js/case-chat.js?v=1" defer></script>
-<script src="js/case-map.js?v=1" defer></script>
+<script src="js/i18n.js?v=1" defer></script>
+<script src="js/main.js?v=12" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="js/case-player.js?v=2" defer></script>
+<script src="js/case-chat.js?v=2" defer></script>
+<script src="js/case-map.js?v=2" defer></script>
 <script src="js/case-film.js?v=1" defer></script>
 <script src="js/hero-spheres.js?v=5" defer></script>
 </body>
