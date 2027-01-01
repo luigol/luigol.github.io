@@ -131,17 +131,16 @@ main, .footer { position: relative; }
 }
 .nav__brand { font-size: 26px; text-decoration: none; letter-spacing: .01em; }
 .nav__actions { display: flex; align-items: center; gap: 12px; }
-/* languages: the flag of the current one, and a menu with all of them */
+/* languages: the code of the current one, and a menu with all of them */
 .lang { position: relative; display: none; }
 .js .lang { display: block; }
 .lang button { cursor: pointer; }
-.flag { display: block; flex-shrink: 0; width: 26px; height: auto; }
-.lang__btn { padding: 0; }
-/* the same emoji under a gray filter, to match the other icons */
-.lang__btn .flag { display: none; filter: grayscale(1) brightness(1.5); }
-:root:lang(pt) .lang__btn [data-flag=pt], :root:lang(en) .lang__btn [data-flag=en], :root:lang(es) .lang__btn [data-flag=es] { display: block; }
+.lang__btn { padding: 0; font: inherit; font-size: 15px; font-weight: 500; letter-spacing: .02em; }
+.lang__btn::before { content: 'EN'; }
+:root:lang(pt) .lang__btn::before { content: 'PT'; }
+:root:lang(es) .lang__btn::before { content: 'ES'; }
 .lang__menu {
-  position: absolute; top: calc(100% + 12px); right: 0; min-width: 168px; padding: 6px; border-radius: 22px;
+  position: absolute; top: calc(100% + 12px); right: 0; min-width: 136px; padding: 6px; border-radius: 22px;
   opacity: 0; visibility: hidden; transform: translateY(-8px);
 }
 .lang__btn[aria-expanded=true] + .lang__menu { opacity: 1; visibility: visible; transform: none; }
@@ -149,7 +148,7 @@ main, .footer { position: relative; }
 .lang__menu.glass, .lang__menu.glass:hover { background-color: rgb(40 10 10 / .6); -webkit-backdrop-filter: blur(14px) saturate(1.7); backdrop-filter: blur(14px) saturate(1.7); }
 .lang__menu.glass:active { transform: none; }
 .lang__menu button {
-  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 14px; border: 0; border-radius: 16px;
+  display: block; width: 100%; min-height: 44px; padding: 0 14px; border: 0; border-radius: 16px;
   background: none; color: var(--text); font: inherit; font-size: 16px; text-align: left; transition: background-color .2s;
 }
 .lang__menu button:hover, .lang__menu button[aria-pressed=true] { background: rgb(255 255 255 / .12); }
