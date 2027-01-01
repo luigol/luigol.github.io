@@ -135,18 +135,10 @@ main, .footer { position: relative; }
 .lang { position: relative; display: none; }
 .js .lang { display: block; }
 .lang button { cursor: pointer; }
-.flag { display: block; flex-shrink: 0; width: 25px; height: auto; border-radius: 3px; }
+.flag { display: block; flex-shrink: 0; width: 26px; height: auto; }
 .lang__btn { padding: 0; }
-/* the same flags in white, like the other icons */
-.lang__btn .flag {
-  display: none;
-  --br-green: currentColor; --br-yellow: transparent; --br-blue: currentColor; --br-white: transparent;
-  --us-red: rgb(255 255 255 / .85); --us-white: transparent; --us-blue: currentColor;
-  --es-red: currentColor; --es-yellow: rgb(255 255 255 / .3); --es-gold: transparent; --es-silver: currentColor; --es-blue: transparent;
-}
-.lang__btn [data-flag=en] { width: 27px; }
-/* on a plain screen, one pixel per stripe */
-@media (resolution: 1dppx) { .lang__btn [data-flag=en] { width: 24.7px; margin-top: 1px; } }
+/* the same emoji under a gray filter, to match the other icons */
+.lang__btn .flag { display: none; filter: grayscale(1) brightness(1.5); }
 :root:lang(pt) .lang__btn [data-flag=pt], :root:lang(en) .lang__btn [data-flag=en], :root:lang(es) .lang__btn [data-flag=es] { display: block; }
 .lang__menu {
   position: absolute; top: calc(100% + 12px); right: 0; min-width: 168px; padding: 6px; border-radius: 22px;

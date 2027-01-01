@@ -36,7 +36,7 @@ Depois abra http://localhost:8000. Abrir o `index.html` direto também funciona.
 - **Textos:** o inglês fica no `index.html`, separado por comentários (HERO, CASES, EMPRESAS, CONVERSA, TRAJETÓRIA, SKILLS). O português e o espanhol ficam no `js/i18n.js`, com a mesma chave. Ao mudar um texto, mude nos três.
 - **Texto novo:** marque o elemento com `data-i18n="chave"`, ou um atributo com `data-i18n-<atributo>="chave"`, e crie a chave em `pt` e `es`. Sem tradução, aparece o inglês.
 - **Idioma:** vale o `?lang=` do endereço (`?lang=en`, `?lang=pt`, `?lang=es`), depois a última escolha do visitante, depois o idioma do aparelho. Se não for nenhum dos três, inglês.
-- **Novo idioma:** acrescente o código no script do `<head>` e em `TAGS`, o dicionário em `TEXT`, a bandeira (`f-xx`, com as cores em variáveis que o CSS troca por branco no botão) e o botão no `index.html`, e a regra da `.flag` no CSS.
+- **Novo idioma:** acrescente o código no script do `<head>` e em `TAGS`, o dicionário em `TEXT`, a bandeira (`f-xx`) e o botão no `index.html`, e a regra da `.flag` no CSS.
 - **Novo case:** copie um `<li class="card">` e acrescente um `<i></i>` em `cards__dots`.
 - **Conversa da PatricIA:** os itens `wa__msg`; o tempo da animação se ajusta ao texto.
 - **Nova empresa no carrossel:** copie um `<li class="marquee__item">` e troque a imagem. O script repete a lista sozinho.
@@ -57,3 +57,4 @@ Suba a pasta no GitHub Pages, Netlify ou Vercel. Não há build: é só publicar
 - **Vídeo do Trocker:** trecho de 11 s de Chelsea x PSG, final do Mundial de Clubes de 2025, transmissão da DAZN. Os direitos são da FIFA e da DAZN.
 - **Mapa do NexOS:** contornos da [Natural Earth](https://www.naturalearthdata.com/) (domínio público); municípios de [kelvins/municipios-brasileiros](https://github.com/kelvins/municipios-brasileiros) (MIT); condados e população do US Census Bureau; população do Brasil do IBGE, tabela 6579.
 - **Ícones do papel de parede do chat:** [Lucide](https://lucide.dev) (ISC).
+- **Bandeiras:** emojis do [Twemoji](https://github.com/jdecked/twemoji) (CC BY 4.0).
