@@ -50,7 +50,6 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
-.accent { color: var(--red); }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
 .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
@@ -129,7 +128,7 @@ main, .footer { position: relative; }
   top: clamp(20px, 4vw, 48px); left: var(--pad); right: var(--pad);
   display: flex; justify-content: space-between; align-items: center;
 }
-.nav__brand { font-size: 26px; text-decoration: none; letter-spacing: .01em; }
+.nav__brand img { display: block; height: clamp(46px, 4.4vw, 60px); width: auto; }
 .nav__actions { display: flex; align-items: center; gap: 12px; }
 /* languages: the code of the current one, and a menu with all of them */
 .lang { position: relative; display: none; }
@@ -461,8 +460,9 @@ li:first-child > .node.is-on { transition-delay: 0s; }
   .pill { bottom: 16px; }
 }
 
-/* four buttons beside the name on the smallest phones */
+/* four buttons beside the logo on the smallest phones */
 @media (max-width: 374px) {
+  .nav__brand img { height: 40px; }
   .nav__actions { gap: 8px; }
   .nav .btn-icon { width: 42px; height: 42px; }
 }
