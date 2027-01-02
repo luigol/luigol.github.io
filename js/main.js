@@ -271,6 +271,10 @@
     else el.textContent = email;
   });
 
+  // ---------- 6b. Footer year ----------
+  // The HTML keeps a fixed year for when there is no JS.
+  document.getElementById('year').textContent = new Date().getFullYear();
+
   // ---------- 7. Another language (js/i18n.js) ----------
   // The texts are already replaced; this redoes what was built from them.
   document.addEventListener('i18n:change', () => {
